@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Япония: архипелаг смыслов</title>
+<meta name="description" content="Интерактивный мини-атлас Японии по межкультурной коммуникации: карта островов, культурные концепты, декодер фраз, четыре культурные модели, поклоны и визитки, тест.">
+<meta name="claude:search" content="Интерактивный мини-атлас Японии по межкультурной коммуникации. Карта островов, культурные концепты, декодер фраз, четыре культурные модели, поклоны и визитки, тест. Стиль ночного моря с маршрутом по островам.">
+<script>try{const t=localStorage.getItem('jp-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3eee5;--paper:#fbf8f2;--soft:#1a22360a;--soft2:#1a22361a;--ink:#1a2236;--mute:#5d6678;
+  --accent:#c4442f;--on-accent:#fff;--gold:#956b22;--teal:#2f6461;--ok:#2d7a52;--bad:#b8392b;
+  --line:#1a22361f;--glow:#c4442f1f;
+  --shadow:0 1px 2px #1a22360f,0 14px 34px -14px #1a22362e;--shadow-lg:0 2px 4px #1a223612,0 24px 48px -18px #1a223647;
+  --serif:"Playfair Display",Georgia,serif;--jp:"Noto Serif JP","Hiragino Mincho ProN",serif;
+  color-scheme:light;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0b1322;--paper:#121c30;--soft:#ece6d80a;--soft2:#ece6d81c;--ink:#ece6d8;--mute:#9aa7bb;
+  --accent:#ec6a55;--on-accent:#1b0c08;--gold:#d8b46a;--teal:#4c8f8a;--ok:#62c191;--bad:#f07a6a;
+  --line:#ece6d81f;--glow:#ec6a5524;--shadow:0 1px 2px #0006,0 14px 34px -14px #000a;--shadow-lg:0 2px 4px #0006,0 24px 48px -18px #000c;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b1322;--paper:#121c30;--soft:#ece6d80a;--soft2:#ece6d81c;--ink:#ece6d8;--mute:#9aa7bb;
+  --accent:#ec6a55;--on-accent:#1b0c08;--gold:#d8b46a;--teal:#4c8f8a;--ok:#62c191;--bad:#f07a6a;
+  --line:#ece6d81f;--glow:#ec6a5524;--shadow:0 1px 2px #0006,0 14px 34px -14px #000a;--shadow-lg:0 2px 4px #0006,0 24px 48px -18px #000c;color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+  background:var(--bg) radial-gradient(1100px 560px at 90% -8%,var(--glow),transparent 62%) fixed;transition:background-color .3s,color .3s}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' fill='none' stroke='%237d93b0' stroke-opacity='.16'%3E%3Ccircle cx='40' cy='40' r='38'/%3E%3Ccircle cx='40' cy='40' r='26'/%3E%3Ccircle cx='40' cy='40' r='14'/%3E%3Ccircle cx='0' cy='20' r='38'/%3E%3Ccircle cx='80' cy='20' r='38'/%3E%3C/svg%3E");
+  -webkit-mask:linear-gradient(#000 0,#0000 70%);mask:linear-gradient(#000 0,#0000 70%)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.12;margin:0 0 12px;text-wrap:balance;letter-spacing:-.015em}
+p{text-wrap:pretty;margin:0 0 10px}
+a{color:inherit}
+[lang="ja"]{font-family:var(--jp)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.mute{color:var(--mute)}
+.eyebrow{margin:0 0 4px;font:700 11.5px/1.3 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;
+  padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));
+  background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:.005em;white-space:nowrap;margin-right:auto}
+.seal{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--accent);color:#fff;font:600 13px/1 var(--jp);writing-mode:vertical-rl;letter-spacing:-.05em;box-shadow:inset 0 0 0 2px #ffffff40}
+.brand-t{font-size:15px}
+.steps{display:none;gap:6px;align-items:center}
+body.sub .steps{display:flex}
+.step{position:relative;display:flex;align-items:center;gap:8px;text-decoration:none;padding:3px 10px 3px 3px;border-radius:999px;color:var(--mute);font-size:13.5px;font-weight:600;transition:background .2s,color .2s}
+.step:hover{background:var(--soft2);color:var(--ink)}
+.step .kc{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font:600 15px/1 var(--jp);color:var(--ink);transition:.2s}
+.step.done .kc{border-color:var(--gold);color:var(--gold)}
+.step[aria-current="page"]{color:var(--ink)}
+.step[aria-current="page"] .kc{background:var(--accent);border-color:var(--accent);color:#fff}
+.step .lbl{display:none}
+@media(min-width:1100px){.step[aria-current="page"] .lbl{display:inline}}
+@media(max-width:620px){body.sub .brand-t{display:none}.step{padding:0}.steps{gap:4px}.step .kc{width:30px;height:30px;font-size:14px}}
+.icon-btn{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;flex:none;transition:transform .2s,border-color .2s}
+.icon-btn:hover{border-color:var(--gold);transform:rotate(-12deg)}
+.icon-btn svg{width:18px;height:18px}
+.bar{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--gold));transition:width .5s cubic-bezier(.2,.7,.2,1)}
+
+/* ---------- layout ---------- */
+main{max-width:1100px;margin:0 auto;padding:8px max(16px,env(safe-area-inset-left)) 40px}
+body.sub main{max-width:800px;padding-top:28px}
+.page,body.sub .home{display:none}
+body.sub .page.open{display:block}
+.card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,30px);box-shadow:var(--shadow)}
+
+/* ---------- buttons ---------- */
+button{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 15px/1.25 Manrope,sans-serif;text-decoration:none;cursor:pointer;touch-action:manipulation;transition:background .2s,border-color .2s,color .2s,transform .15s,box-shadow .2s}
+.btn:hover{border-color:color-mix(in srgb,var(--ink) 35%,transparent);transform:translateY(-1px)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--accent);border-color:transparent;color:var(--on-accent);box-shadow:0 10px 22px -10px var(--accent)}
+.btn.primary:hover{box-shadow:0 14px 26px -10px var(--accent)}
+.btn.sm{min-height:36px;padding:6px 14px;font-size:13.5px}
+.btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px;margin:14px -2px 0;justify-content:safe center}
+.chips::-webkit-scrollbar{display:none}
+.chips .btn{flex:none}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border-radius:16px;background:var(--soft2);margin:0 0 18px}
+.seg button{min-height:42px;border:0;border-radius:12px;background:none;font-weight:600;font-size:14.5px;color:var(--mute);cursor:pointer;transition:background .2s,color .2s,box-shadow .2s;padding:6px 8px}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:0 2px 8px -2px #0003}
+@media(max-width:520px){.seg.four{grid-auto-flow:row;grid-template-columns:1fr 1fr}}
+
+/* ---------- hero ---------- */
+.hero{text-align:center;padding:clamp(32px,7vw,64px) 0 clamp(24px,4vw,40px)}
+h1{font-size:clamp(38px,7.4vw,68px);letter-spacing:-.025em;line-height:1.03;margin:10px 0 16px}
+h1 em{font-style:italic;font-weight:500;color:var(--accent)}
+.lede{max-width:560px;margin:0 auto 26px;color:var(--mute);font-size:clamp(16px,2.2vw,18.5px)}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+/* ---------- map ---------- */
+.explore{display:grid;gap:20px}
+@media(min-width:900px){.explore{grid-template-columns:1.1fr .9fr;align-items:start}.info-card{position:sticky;top:84px}}
+.map{overflow:hidden;background:radial-gradient(circle at 25% 20%,var(--glow),transparent 50%),var(--paper)}
+.map svg{display:block;width:100%;max-width:440px;height:auto;margin:auto}
+.isl{fill:var(--teal);stroke:var(--gold);stroke-width:1.5;stroke-linejoin:round;cursor:pointer;filter:drop-shadow(0 8px 6px #0005);transition:fill .3s,transform .3s;outline:none}
+.isl:hover,.isl.on{fill:var(--accent)}
+.isl:focus-visible{stroke:var(--ink);stroke-width:3}
+.map text{fill:var(--ink);font:600 14px Manrope,sans-serif;pointer-events:none}
+.deco{pointer-events:none}
+.map .note{margin:16px 0 0;text-align:center;font-size:14px;color:var(--mute)}
+.info-card{overflow:hidden;min-height:100%}
+.info-head{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.info-head h3{font-size:clamp(28px,4vw,36px);margin:0}
+.jp-mark{display:grid;place-items:center;flex:none;width:72px;height:72px;border-radius:20px;background:var(--soft2);font:600 22px/1 var(--jp);color:var(--accent);letter-spacing:.02em}
+.facts{margin:0;display:grid;gap:12px}
+.facts>div{padding:14px 16px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
+.facts dt{font:700 11.5px/1.3 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.facts dd{margin:0}
+.facts .tip{background:color-mix(in srgb,var(--accent) 9%,transparent);border-color:color-mix(in srgb,var(--accent) 28%,transparent)}
+.facts .tip dt{color:var(--accent)}
+.info-nav{display:flex;justify-content:space-between;gap:8px;margin-top:18px}
+.info-nav .btn{flex:1}
+
+/* ---------- route ---------- */
+.route{margin-top:clamp(48px,8vw,80px)}
+.route-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 16px;margin-bottom:18px}
+.route-head h2{font-size:clamp(28px,5vw,40px);margin:0}
+.stops{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.stop a{position:relative;display:flex;flex-direction:column;height:100%;padding:18px 18px 20px;border-radius:20px;border:1px solid var(--line);background:var(--paper);box-shadow:var(--shadow);text-decoration:none;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,border-color .25s}
+.stop a:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+.stop svg{width:64px;height:64px;margin:-4px 0 10px -4px}
+.stop .blob{fill:var(--teal);stroke:var(--gold);stroke-width:2;transition:fill .3s}
+.stop a:hover .blob{fill:var(--accent)}
+.stop svg text{fill:#fff;font:600 40px var(--jp)}
+.stop h3{font-size:20px;margin:2px 0 6px}
+.stop p{font-size:14.5px;color:var(--mute);margin:0}
+.stop .tag{position:absolute;top:16px;right:16px;font-size:12px;font-weight:700;color:var(--ok);opacity:0;transition:opacity .3s}
+.stop.done .tag{opacity:1}
+
+/* ---------- section pages ---------- */
+.page-head{display:flex;align-items:center;gap:16px;margin:0 0 20px}
+.page-head h2{font-size:clamp(28px,5.4vw,42px);margin:0}
+.kb{display:grid;place-items:center;flex:none;width:64px;height:64px;border-radius:18px;background:var(--accent);color:#fff;font:600 30px/1 var(--jp);box-shadow:0 12px 24px -12px var(--accent),inset 0 0 0 2px #ffffff33}
+.lead{color:var(--mute);margin:-4px 0 18px}
+.grid2{display:grid;gap:12px}
+@media(min-width:640px){.grid2{grid-template-columns:1fr 1fr}}
+.item{padding:16px 18px;border-radius:16px;background:var(--soft);border:1px solid var(--line);transition:border-color .2s,transform .2s}
+.item:hover{border-color:color-mix(in srgb,var(--gold) 50%,transparent)}
+.item h3{font-size:20px;margin:0 0 6px}
+.item h3 span{font-family:var(--jp);color:var(--accent);font-weight:500;margin-left:6px}
+.item p{margin:0}
+.item .ex{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:14.5px;color:var(--mute)}
+.item .ex b{color:var(--gold);font-weight:700}
+
+/* decoder */
+.phr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.phr .btn{border-radius:14px;min-height:52px;text-align:center}
+.phrase{text-align:center;padding:22px 16px;border-radius:18px;margin-bottom:14px;background:radial-gradient(circle at 50% 0,var(--glow),transparent 70%),var(--soft);border:1px solid var(--line)}
+.jp-big{font-size:clamp(26px,7vw,42px);line-height:1.35;margin:0 0 10px;word-break:keep-all;overflow-wrap:anywhere}
+.reading{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-bottom:12px;font-size:15px}
+.reading b{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-right:6px}
+
+/* theory */
+.legend{display:flex;gap:16px;font-size:14px;font-weight:600;margin:0 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:50%;background:var(--accent)}.legend i.ru{background:var(--gold)}
+.scale{padding:14px 0;border-bottom:1px solid var(--line)}
+.scale-top{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.scale-top small{font-weight:500;color:var(--mute);font-size:13px;white-space:nowrap}
+.track{position:relative;height:8px;border-radius:99px;background:var(--soft2);margin:16px 10px 8px}
+.track i{position:absolute;top:50%;width:20px;height:20px;border-radius:50%;transform:translate(-50%,-50%);background:var(--accent);border:3px solid var(--paper);box-shadow:0 2px 6px #0004;animation:slide .8s cubic-bezier(.2,.7,.2,1) backwards}
+.track i.ru{width:16px;height:16px;background:var(--gold);animation-delay:.08s}
+@keyframes slide{from{left:50%}}
+.ends{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute)}
+.notes{display:grid;gap:10px;margin-top:18px}
+.small{font-size:13.5px;margin-top:14px}
+
+/* bow */
+.bow{display:grid;gap:18px;align-items:center}
+@media(min-width:640px){.bow{grid-template-columns:220px 1fr}}
+.bow svg{width:100%;max-width:220px;height:auto;margin:auto;display:block}
+#torso{transition:transform .7s cubic-bezier(.3,1.3,.5,1);transform-origin:100px 130px}
+.bow .seg{margin-bottom:12px}
+.bow-t{padding:16px 18px;border-radius:16px;background:var(--soft);border:1px solid var(--line);min-height:84px}
+.bow-t b{display:block;font-family:var(--serif);font-size:22px;font-weight:600;margin-bottom:2px}
+.sub-h{font-size:24px;margin:30px 0 12px}
+.steps-list{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;gap:10px}
+.steps-list li{counter-increment:n;display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start;padding:14px 16px;border-radius:16px;background:var(--soft);border:1px solid var(--line)}
+.steps-list li::before{content:counter(n);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--paper);border:1px solid var(--gold);color:var(--gold);font-weight:700;font-size:14px}
+.steps-list b{color:var(--ink)}
+
+/* quiz */
+.qprog{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mute);font-weight:600}
+.meter{height:6px;border-radius:99px;background:var(--soft2);overflow:hidden;margin:8px 0 22px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:inherit;transition:width .5s}
+#quiz h3{font-size:clamp(22px,4vw,28px)}
+.answers{display:grid;gap:10px;margin:16px 0}
+.answers button{display:flex;align-items:center;gap:12px;text-align:left;width:100%;min-height:54px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--paper);font-weight:600;cursor:pointer;transition:border-color .2s,background .2s,transform .15s,opacity .2s}
+.answers button:hover:not(:disabled){border-color:var(--ink);transform:translateX(3px)}
+.answers button .l{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:8px;background:var(--soft2);font-size:13px;color:var(--mute)}
+.answers button:disabled{cursor:default;opacity:.55}
+.answers button.ok{opacity:1;border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--paper))}
+.answers button.ok .l{background:var(--ok);color:#fff}
+.answers button.bad{opacity:1;border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--paper))}
+.answers button.bad .l{background:var(--bad);color:#fff}
+.feedback{padding:16px 18px;border-radius:16px;background:var(--soft);border:1px solid var(--line);animation:in .4s ease-out}
+.feedback b{color:var(--ok)}.feedback.bad b{color:var(--bad)}
+.feedback .btn{margin-top:10px}
+.result{text-align:center;padding:10px 0}
+.score{display:inline-flex;align-items:baseline;gap:6px;padding:20px 30px;border-radius:24px;background:var(--soft);border:1px solid var(--line);margin-bottom:16px}
+.score b{font:600 64px/1 var(--serif);color:var(--accent)}
+.score span{color:var(--mute);font-weight:600}
+
+/* pager */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.pager a{display:flex;flex-direction:column;gap:2px;padding:14px 18px;min-height:64px;border-radius:18px;border:1px solid var(--line);background:var(--paper);text-decoration:none;font-weight:600;box-shadow:var(--shadow);transition:transform .2s,border-color .2s}
+.pager a:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--ink) 30%,transparent)}
+.pager small{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.pager .next{align-items:flex-end;text-align:right;background:var(--accent);border-color:transparent;color:var(--on-accent)}
+.pager .next small{color:inherit;opacity:.8}
+.kbd-hint{text-align:center;font-size:12.5px;color:var(--mute);margin:14px 0 0}
+.kbd-hint kbd{font:600 11px Manrope,sans-serif;padding:2px 6px;border-radius:6px;border:1px solid var(--line);background:var(--paper)}
+@media(hover:none){.kbd-hint{display:none}}
+
+footer{text-align:center;color:var(--mute);font-size:13px;padding:8px 16px calc(24px + env(safe-area-inset-bottom,0px))}
+
+/* motion */
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.home,body.sub .page.open{animation:in .6s cubic-bezier(.2,.7,.2,1) backwards}
+.explore.home{animation-delay:.08s}.route.home{animation-delay:.16s}
+#info>*,#dec>*,#theory>*,#quiz>*{animation:in .4s ease-out backwards}
+#info>*:nth-child(2),#dec>*:nth-child(2),#theory>*:nth-child(2){animation-delay:.05s}
+#info>*:nth-child(3),#dec>*:nth-child(3),#theory>*:nth-child(3){animation-delay:.1s}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home" aria-label="Япония: архипелаг смыслов — на главную"><span class="seal" aria-hidden="true">日本</span><span class="brand-t">Архипелаг смыслов</span></a>
+  <nav class="steps" id="steps" aria-label="Разделы маршрута"></nav>
+  <button class="icon-btn" id="theme" type="button"></button>
+  <i class="bar" id="bar" aria-hidden="true"></i>
+</header>
+
+<main>
+<section class="hero home">
+  <p class="eyebrow">Мини-атлас межкультурной коммуникации</p>
+  <h1>Япония: <em>архипелаг смыслов</em></h1>
+  <p class="lede">Исследуйте острова на карте, а затем пройдите маршрут из пяти остановок: от культурного кода до итогового теста.</p>
+  <div class="cta"><a class="btn primary" href="#s1">Начать маршрут →</a><a class="btn" href="#route">Все разделы</a></div>
+</section>
+
+<div class="explore home">
+  <section class="card map" aria-label="Карта островов">
+    <svg viewBox="0 0 400 520" role="group" aria-label="Схематичная карта Японии">
+      <g class="deco"><circle cx="100" cy="115" r="62" style="fill:var(--accent)" opacity=".9"/><text x="100" y="108" text-anchor="middle" style="font:600 40px var(--jp);fill:#fff">日</text><text x="100" y="152" text-anchor="middle" style="font:600 40px var(--jp);fill:#fff">本</text><path d="M180 420q15-10 30 0t30 0t30 0M240 450q15-10 30 0t30 0t30 0M300 370q12-8 24 0t24 0" fill="none" stroke="var(--gold)" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/></g>
+      <path class="isl" data-i="0" tabindex="0" d="M288 85L300 45L318 18L332 48L362 68L392 62L384 92L352 98L332 118L318 98L292 112Z"/>
+      <path class="isl" data-i="1" tabindex="0" d="M292 128L318 138L322 170L308 205L310 250L292 282L268 288L246 302L236 292L222 322L202 328L188 308L164 312L132 322L100 334L96 320L130 298L168 284L194 280L204 252L216 262L232 240L262 232L272 194L276 150Z"/>
+      <path class="isl" data-i="2" tabindex="0" d="M128 342L158 326L188 328L180 350L160 344L144 368L132 356Z"/>
+      <path class="isl" data-i="3" tabindex="0" d="M80 338L108 340L120 356L108 372L112 396L96 420L84 404L70 408L78 382L58 376L62 352Z"/>
+      <g class="isl" data-i="4" tabindex="0"><rect x="14" y="440" width="92" height="70" rx="10" fill="transparent" stroke-dasharray="4"/><path d="M40 495L52 478L70 458L76 464L62 480L50 500Z"/></g>
+      <text x="300" y="138">Хоккайдо</text><text x="300" y="262">Хонсю</text><text x="160" y="388">Сикоку</text><text x="28" y="328">Кюсю</text><text x="24" y="430">Окинава</text>
+    </svg>
+    <div class="chips" id="chips" role="group" aria-label="Выбор острова"></div>
+    <p class="note">В стране свыше 14 000 островов, а около трёх четвертей территории занимают горы.</p>
+  </section>
+  <section class="card info-card" aria-label="Об острове"><div id="info" aria-live="polite"></div></section>
+</div>
+
+<section class="route home" id="route" aria-labelledby="route-h">
+  <div class="route-head"><div><p class="eyebrow">Пять остановок</p><h2 id="route-h">Маршрут по островам</h2></div><p class="mute" id="progress-t" style="margin:0"></p></div>
+  <ol class="stops" id="stops"></ol>
+</section>
+
+<section class="page" id="s1">
+  <div class="page-head"><span class="kb" aria-hidden="true">和</span><div><p class="eyebrow">Остановка 1 из 5</p><h2>Культурный код</h2></div></div>
+  <div class="card"><p class="lead">Семь понятий, через которые японцы смотрят на работу, общение и гостей.</p><div class="grid2" id="codes"></div></div>
+</section>
+
+<section class="page" id="s2">
+  <div class="page-head"><span class="kb" aria-hidden="true">話</span><div><p class="eyebrow">Остановка 2 из 5</p><h2>Декодер фраз</h2></div></div>
+  <div class="card"><p class="lead">Что сказал японец? Выберите фразу и узнайте, что за ней стоит.</p><div class="phr" id="phr" role="group" aria-label="Фразы"></div><div id="dec" aria-live="polite"></div></div>
+</section>
+
+<section class="page" id="s3">
+  <div class="page-head"><span class="kb" aria-hidden="true">論</span><div><p class="eyebrow">Остановка 3 из 5</p><h2>Четыре теории ТМК</h2></div></div>
+  <div class="card">
+    <div class="seg four" id="tabs" role="group" aria-label="Теории"></div>
+    <div class="legend"><span><i></i>Япония</span><span><i class="ru"></i>Россия</span></div>
+    <div id="theory"></div>
+  </div>
+</section>
+
+<section class="page" id="s4">
+  <div class="page-head"><span class="kb" aria-hidden="true">礼</span><div><p class="eyebrow">Остановка 4 из 5</p><h2>Поклон и визитка</h2></div></div>
+  <div class="card">
+    <div class="bow">
+      <svg viewBox="0 0 220 240" aria-label="Фигура в поклоне">
+        <ellipse cx="110" cy="226" rx="70" ry="6" fill="var(--soft2)"/>
+        <g stroke="var(--ink)" stroke-width="10" stroke-linecap="round" fill="none"><path d="M96 130L94 220H112M106 130L106 220"/><g id="torso"><path d="M100 130V66M100 76L106 140"/><circle cx="102" cy="42" r="17" fill="var(--accent)" stroke="none"/></g></g>
+        <path d="M30 226H190" stroke="var(--gold)" stroke-width="2"/>
+      </svg>
+      <div><div class="seg" id="bows" role="group" aria-label="Угол поклона"></div><div class="bow-t" id="bowt" aria-live="polite"></div></div>
+    </div>
+    <h3 class="sub-h">Обмен визитками мэйси <span lang="ja" class="mute" style="font-size:.75em">名刺</span></h3>
+    <ol class="steps-list">
+      <li><div><b>Двумя руками.</b> Подавайте и принимайте карточку с лёгким поклоном, текстом к собеседнику.</div></li>
+      <li><div><b>Младший первым.</b> Гость или младший по статусу протягивает визитку раньше и чуть ниже.</div></li>
+      <li><div><b>Сначала прочитайте.</b> Изучите имя и должность, не прячьте карточку сразу.</div></li>
+      <li><div><b>Берегите.</b> На встрече кладите на визитницу перед собой; не мните, не пишите на ней и не кладите в задний карман.</div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="page" id="s5">
+  <div class="page-head"><span class="kb" aria-hidden="true">試</span><div><p class="eyebrow">Остановка 5 из 5</p><h2>Тест: россиянин в Токио</h2></div></div>
+  <div class="card"><div id="quiz" aria-live="polite"></div></div>
+</section>
+</main>
+<footer>Япония: архипелаг смыслов · мини-атлас по межкультурной коммуникации</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* ---------- theme ---------- */
+const root=document.documentElement;
+const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>';
+const isDark=()=>root.dataset.theme?root.dataset.theme=='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+function syncTheme(){const d=isDark();$('theme').innerHTML=d?SUN:MOON;$('theme').setAttribute('aria-label',d?'Включить светлую тему':'Включить тёмную тему');$('theme').title=$('theme').getAttribute('aria-label')}
+$('theme').onclick=()=>{root.dataset.theme=isDark()?'light':'dark';store.set('jp-theme',root.dataset.theme);syncTheme()};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',syncTheme);syncTheme();
+
+/* ---------- islands ---------- */
+const isl=[
+["Хоккайдо","北海道","Около 83 тыс. км². Северный остров со снежными зимами и фермами.","Родина народа айнов (музей Упопой) и Снежного фестиваля в Саппоро."],
+["Хонсю","本州","Около 228 тыс. км², здесь живёт большинство японцев. Гора Фудзи, 3776 м.","Токио и Киото, святилище Исэ: соседство технологий и традиций синто."],
+["Сикоку","四国","Около 19 тыс. км², наименьший из четырёх главных островов.","Паломничество по 88 храмам. Обычай о-сэттай (угощать паломников) перекликается с омотэнаси."],
+["Кюсю","九州","Около 37 тыс. км², действующие вулканы Асо и Сакурадзима.","Нагасаки был окном в мир в эпоху изоляции; в Арите родился японский фарфор."],
+["Окинава","沖縄","Субтропические острова на юго-западе.","Наследие королевства Рюкю, родина каратэ, музыка сансина."]];
+const ps=document.querySelectorAll('[data-i]');
+function pick(i){i=+i;const d=isl[i],L=isl.length,pv=isl[(i+L-1)%L],nx=isl[(i+1)%L];
+  ps.forEach(p=>p.classList.toggle('on',p.dataset.i==i));
+  document.querySelectorAll('#chips button').forEach((b,k)=>b.setAttribute('aria-pressed',k==i));
+  $('info').innerHTML=`<div class="info-head"><span class="jp-mark" lang="ja">${d[1]}</span><div><p class="eyebrow">Остров ${i+1} из ${L}</p><h3>${d[0]}</h3></div></div>
+  <dl class="facts"><div><dt>География</dt><dd>${d[2]}</dd></div><div><dt>Культура</dt><dd>${d[3]}</dd></div></dl>
+  <div class="info-nav"><button class="btn sm" data-go="${(i+L-1)%L}">← ${pv[0]}</button><button class="btn sm" data-go="${(i+1)%L}">${nx[0]} →</button></div>`;
+  $('info').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>pick(b.dataset.go))}
+ps.forEach(p=>{p.setAttribute('role','button');p.setAttribute('aria-label',isl[p.dataset.i][0]);p.onclick=()=>pick(p.dataset.i);p.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();pick(p.dataset.i)}}});
+isl.forEach((d,i)=>{const b=document.createElement('button');b.className='btn sm';b.textContent=d[0];b.onclick=()=>pick(i);$('chips').append(b)});
+pick(1);
+
+/* ---------- route ---------- */
+const secs=[
+["Культурный код","和","Ва, хоннэ, гири и ещё четыре понятия, без которых не понять Японию."],
+["Декодер фраз","話","Что на самом деле значат «хай», «сложно» и пауза."],
+["Теории ТМК","論","Холл, Льюис, Тромпенаарс и Хофстеде: Япония и Россия на шкалах."],
+["Поклон и визитка","礼","Три угла поклона и этикет обмена мэйси."],
+["Мини-тест","試","Пять ситуаций: проверьте, умеете ли вы «читать воздух»."]];
+const names=secs.map(s=>s[0]);
+const BLOB="M-52 -8C-45 -38-10 -28 14 -38S60 -16 48 8S30 40 2 32S-58 26-52 -8Z";
+$('stops').innerHTML=secs.map((s,i)=>`<li class="stop"><a href="#s${i+1}"><span class="tag">✓ пройдено</span><svg viewBox="-70 -70 140 140" aria-hidden="true"><path class="blob" transform="rotate(${i*47}) scale(1.1)" d="${BLOB}"/><text y="14" text-anchor="middle">${s[1]}</text></svg><p class="eyebrow">Остановка ${i+1}</p><h3>${s[0]}</h3><p>${s[2]}</p></a></li>`).join('');
+$('steps').innerHTML=secs.map((s,i)=>`<a class="step" href="#s${i+1}" title="${s[0]}"><span class="kc" lang="ja">${s[1]}</span><span class="lbl">${s[0]}</span><span class="sr">${s[0]}</span></a>`).join('');
+let visited=new Set();try{visited=new Set(JSON.parse(store.get('jp-visited')||'[]'))}catch(e){}
+function renderVisited(){document.querySelectorAll('.stop').forEach((e,i)=>e.classList.toggle('done',visited.has(i)));document.querySelectorAll('.step').forEach((e,i)=>e.classList.toggle('done',visited.has(i)));
+  $('progress-t').textContent=visited.size?`Пройдено ${visited.size} из ${secs.length}`:'Начните с первой остановки'}
+
+/* ---------- codes ---------- */
+$('codes').innerHTML=[
+["Ва","和","Гармония в группе важнее личной победы в споре.","Коллега не критикует идею на собрании, а делится сомнениями потом наедине."],
+["Хоннэ / татэмаэ","本音・建前","Истинные чувства и «фасад» для общества.","«Заходите как-нибудь» часто вежливость, а не приглашение на субботу."],
+["Гири","義理","Долг взаимности и обязательства.","Получив подарок из поездки, сотрудник в ответ привозит свой."],
+["Омотэнаси","おもてなし","Гостеприимство, предугадывающее желания, без ожидания чаевых.","В дождь в магазине накрывают ваш бумажный пакет плёнкой."],
+["Кайдзен","改善","Постоянное улучшение маленькими шагами.","Рабочий предлагает переставить инструмент, чтобы сэкономить секунды."],
+["Ути / сото","内・外","«Свои» и «чужие», от этого зависит стиль речи.","Говоря с клиентом, о своём начальнике отзываются скромно и без «-сан»."],
+["Сэмпай / кохай","先輩・後輩","Старший и младший по опыту.","Первокурсник в клубе слушается второкурсника, а тот его опекает."]
+].map(c=>`<article class="item"><h3>${c[0]}<span lang="ja">${c[1]}</span></h3><p>${c[2]}</p><p class="ex"><b>Пример:</b> ${c[3]}</p></article>`).join('');
+
+/* ---------- helpers ---------- */
+function btns(box,list,fn,cls){list.forEach((t,i)=>{const b=document.createElement('button');b.type='button';if(cls)b.className=cls;b.textContent=t;b.onclick=()=>{[...$(box).children].forEach(c=>c.setAttribute('aria-pressed',c==b));fn(i)};$(box).append(b)})}
+
+/* ---------- decoder ---------- */
+// [кнопка, японская запись, по Хэпбёрну, по Поливанову, дословно, что это значит, что делать]
+const ph=[
+["«Хай»","はい","hai","хай","Да.","Часто это лишь айдзути, отклик «я вас слушаю». Собеседник показывает внимание и поддерживает ва, но ещё не соглашается.","Уточните итог открытым вопросом: кто, что и к какому сроку делает."],
+["«Это довольно сложно»","それはちょっと難しいですね","sore wa chotto muzukashii desu ne","сорэ ва тётто мудзукасий дэсу нэ","Это немного трудно, не так ли.","Обычно вежливый отказ. Прямое «нет» может задеть лицо собеседника, поэтому его заменяют татэмаэ. Слово тётто («немного») смягчает ответ, а не уменьшает проблему.","Не настаивайте. Предложите другой срок, условия или вариант."],
+["«Мы подумаем»","考えておきます","kangaete okimasu","кангаэтэ окимасу","Я это обдумаю.","Может означать мягкий отказ или необходимость согласовать вопрос внутри компании (нэмаваси, ринги). Смысл зависит от контекста и тона.","Спросите, какие сведения помогут решению и когда удобно вернуться к разговору."],
+["Пауза ма","間","ma","ма","Промежуток.","Значимая пауза: собеседник обдумывает сказанное и проявляет уважение. В высококонтекстной культуре молчание тоже сообщение.","Подождите. Не заполняйте тишину уговорами или скидками."]];
+let showR=store.get('jp-reading')!=='0';
+btns('phr',ph.map(p=>p[0]),i=>{const p=ph[i];
+  $('dec').innerHTML=`<div class="phrase"><p lang="ja" class="jp-big">${p[1]}</p><div class="reading" id="read"${showR?'':' hidden'}><span><b>Хэпбёрн</b><span lang="ja-Latn">${p[2]}</span></span><span><b>Поливанов</b>${p[3]}</span></div><button class="btn sm" id="tr" aria-controls="read">${showR?'Скрыть чтение':'Показать чтение'}</button></div>
+  <dl class="facts"><div><dt>Дословно</dt><dd>${p[4]}</dd></div><div><dt>На самом деле</dt><dd>${p[5]}</dd></div><div class="tip"><dt>Что делать</dt><dd>${p[6]}</dd></div></dl>`;
+  $('tr').onclick=e=>{showR=!showR;store.set('jp-reading',showR?'1':'0');$('read').hidden=!showR;e.target.textContent=showR?'Скрыть чтение':'Показать чтение'}},'btn');
+$('phr').firstChild.click();
+
+/* ---------- theory ---------- */
+// [название, шкалы [имя, левый полюс, правый полюс, Япония %, Россия %], заметки, примечание]
+const th=[
+["Холл",[["Контекст","низкий","высокий",92,70],["Время","монохронное","полихронное",30,75]],["Обе культуры читают подтекст, но японец смягчает, а россиянин может сказать прямо.","Японцы ценят умение «читать воздух» (куки о ёму): понимать настроение и подтекст без слов.","Пунктуальность в Японии строгая, в России ко времени обычно относятся гибче."],"Позиции ориентировочные."],
+["Льюис",[["Стиль","реактивный","полиактивный",12,75],["Реакция","сначала слушает","сразу спорит",10,70]],["Россиянин перебивает и импровизирует, японец выслушивает и берёт паузу.","Решения готовят заранее через нэмаваси: неформальные согласования до встречи."],"Позиции ориентировочные."],
+["Тромпенаарс",[["Правила и отношения","универсализм","партикуляризм",35,75],["Эмоции","сдержанность","открытость",12,60],["Статус","по достижениям","по происхождению и возрасту",65,65]],["Открытые эмоции россиянина могут выглядеть как потеря контроля.","Ринги: документ обходит всех причастных за подписями, поэтому «личная договорённость» не ускорит дело."],"Позиции ориентировочные."],
+["Хофстеде",[["Дистанция власти","0","100",54,93],["Индивидуализм","0","100",46,39],["Маскулинность","0","100",95,36],["Избегание неопределённости","0","100",92,95],["Долгосрочная ориентация","0","100",88,81]],["Россия заметно выше по дистанции власти: от начальника ждут единоличного решения, в Японии согласуют (ринги).","Япония намного «маскулиннее»: ориентация на достижение и качество.","Обе культуры не любят неопределённость: важны чёткие планы."],"Классические значения индексов; в новых редакциях часть оценок отличается."]];
+btns('tabs',th.map(t=>t[0]),i=>{const t=th[i];
+  $('theory').innerHTML=`<div>${t[1].map(s=>`<div class="scale"><div class="scale-top"><span>${s[0]}</span>${t[0]=="Хофстеде"?`<small>Япония ${s[3]} · Россия ${s[4]}</small>`:""}</div><div class="track" role="img" aria-label="${s[0]}: Япония ${s[3]}, Россия ${s[4]}"><i style="left:${s[3]}%"></i><i class="ru" style="left:${s[4]}%"></i></div><div class="ends"><span>${s[1]}</span><span>${s[2]}</span></div></div>`).join('')}</div>
+  <div class="notes">${t[2].map(x=>`<div class="item">${x}</div>`).join('')}</div><p class="mute small">${t[3]}</p>`});
+$('tabs').firstChild.click();
+
+/* ---------- bow ---------- */
+const bw=[["Эсяку","Приветствие коллеги в коридоре."],["Кэйрэй","Встреча клиента, деловое приветствие."],["Сайкэйрэй","Глубокая благодарность или серьёзное извинение."]],ang=[15,30,45];
+btns('bows',["15°","30°","45°"],i=>{$('torso').style.transform=`rotate(${ang[i]}deg)`;$('bowt').innerHTML=`<b>${bw[i][0]} · ${ang[i]}°</b>${bw[i][1]}`});
+$('bows').firstChild.click();
+
+/* ---------- quiz ---------- */
+// первый вариант в списке правильный; перемешивается при показе
+const q=[
+["Вы опаздываете на встречу на 5 минут. Что делать?",["Заранее предупредить и извиниться","Молча войти, это мелочь","Долго объяснять про пробки при всех"],"Пунктуальность связана с ва и гири: ваше опоздание затрагивает всю группу."],
+["Партнёр протянул вам мэйси.",["Взять двумя руками и прочитать","Сразу убрать в карман","Записать на ней свой номер"],"Визитка представляет самого человека; здесь работают сэмпай/кохай и статус."],
+["После вашего предложения в переговорной тишина.",["Спокойно подождать","Тут же снизить цену","Спросить: «Вам не нравится?»"],"Это ма: пауза на обдумывание. Высокий контекст по Холлу."],
+["Вам говорят: «Это довольно сложно…»",["Понять как возможный отказ и предложить иное","Объяснить ещё раз настойчивее","Считать, что почти договорились"],"Татэмаэ смягчает «нет», чтобы никто не потерял лицо."],
+["Коллега из Токио хвалит ваш японский после одного «аригато».",["Скромно поблагодарить","Согласиться: да, я способный","Заподозрить насмешку"],"Это вежливость татэмаэ; скромность поддерживает ва."]];
+let n=0,score=0,best=+(store.get('jp-best')||0);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function ask(){const x=q[n];
+  if(!x){best=Math.max(best,score);store.set('jp-best',best);
+    $('quiz').innerHTML=`<div class="result"><div class="score"><b>${score}</b><span>из ${q.length}</span></div><h3>${score==q.length?"Вы отлично читаете воздух.":score>2?"Хорошо, но загляните в декодер фраз.":"Стоит пройти маршрут ещё раз."}</h3><p class="mute">Лучший результат: ${best} из ${q.length}</p><div class="cta"><button class="btn primary" id="again">Пройти заново</button><a class="btn" href="#s2">Декодер фраз</a></div></div>`;
+    $('again').onclick=()=>{n=score=0;ask()};return}
+  $('quiz').innerHTML=`<div class="qprog"><span>Ситуация ${n+1} из ${q.length}</span><span>Верно: ${score}</span></div><div class="meter"><i style="width:${n/q.length*100}%"></i></div><h3>${x[0]}</h3><div class="answers" id="ans"></div><div id="fb"></div>`;
+  shuffle(x[1].map((t,i)=>[t,i])).forEach(([t,i],k)=>{const b=document.createElement('button');b.type='button';b.dataset.c=i?'':'1';b.innerHTML=`<span class="l">${"АБВ"[k]}</span><span>${t}</span>`;
+    b.onclick=()=>{if($('fb').innerHTML)return;if(!i)score++;
+      [...$('ans').children].forEach(c=>{c.disabled=true;if(c.dataset.c)c.classList.add('ok')});if(i)b.classList.add('bad');b.setAttribute('aria-pressed',true);
+      $('fb').innerHTML=`<div class="feedback${i?' bad':''}"><p><b>${i?"Не совсем. Лучше: "+x[1][0]+".":"Верно!"}</b> ${x[2]}</p><button class="btn primary" id="next">${n<q.length-1?'Дальше →':'Узнать результат →'}</button></div>`;
+      $('next').onclick=()=>{n++;ask();$('quiz').querySelector('button')?.focus({preventScroll:true})};$('next').focus({preventScroll:true})};
+    $('ans').append(b)})}
+ask();
+
+/* ---------- pager & routing ---------- */
+names.forEach((_,i)=>{const d=document.createElement('nav');d.className='pager';d.setAttribute('aria-label','Соседние разделы');
+  d.innerHTML=(i?`<a href="#s${i}"><small>← Назад</small>${names[i-1]}</a>`:'<a href="#home"><small>← Назад</small>Карта островов</a>')+
+    (i<4?`<a class="next" href="#s${i+2}"><small>Дальше →</small>${names[i+1]}</a>`:'<a class="next" href="#home"><small>Финиш</small>На карту →</a>');
+  const h=document.createElement('p');h.className='kbd-hint';h.innerHTML='Листайте разделы клавишами <kbd>←</kbd> <kbd>→</kbd>';
+  $('s'+(i+1)).append(d,h)});
+const curIdx=()=>{const m=/^#s([1-5])$/.exec(location.hash);return m?m[1]-1:-1};
+function view(){const idx=curIdx(),s=idx>=0?$('s'+(idx+1)):null;
+  document.body.classList.toggle('sub',!!s);
+  document.querySelectorAll('.page').forEach(e=>e.classList.toggle('open',e===s));
+  document.querySelectorAll('.step').forEach((e,i)=>i===idx?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current'));
+  $('bar').style.width=s?((idx+1)/secs.length*100)+'%':'0';
+  if(s){visited.add(idx);store.set('jp-visited',JSON.stringify([...visited]));document.title=names[idx]+' · Япония: архипелаг смыслов'}else document.title='Япония: архипелаг смыслов';
+  renderVisited();
+  const t=!s&&location.hash.length>1?document.getElementById(location.hash.slice(1)):null;
+  if(t&&t.id!=='home')requestAnimationFrame(()=>t.scrollIntoView({behavior:'smooth'}));else scrollTo({top:0,behavior:'instant'})}
+addEventListener('hashchange',view);
+addEventListener('keydown',e=>{const idx=curIdx();if(idx<0||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  if(e.key=='ArrowRight'&&idx<4)location.hash='s'+(idx+2);else if(e.key=='ArrowLeft')location.hash=idx?'s'+idx:'home'});
+view();
+</script>
+</body>
+</html>
