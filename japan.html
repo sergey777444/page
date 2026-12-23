@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Япония: архипелаг смыслов</title>
-<meta name="description" content="Интерактивный мини-атлас Японии по межкультурной коммуникации: карта островов, культурные концепты, декодер фраз, четыре культурные модели, поклоны и визитки, тест.">
-<meta name="claude:search" content="Интерактивный мини-атлас Японии по межкультурной коммуникации. Карта островов, культурные концепты, декодер фраз, четыре культурные модели, поклоны и визитки, тест. Стиль ночного моря с маршрутом по островам.">
+<title>Япония</title>
+<meta name="description" content="Интерактивный мини-атлас по стране: карта островов, культурные концепты, декодер фраз, четыре культурные модели, поклоны и визитки, тест.">
+<meta name="claude:search" content="Интерактивный мини-атлас по стране Япония. Карта островов, культурные концепты, декодер фраз, четыре культурные модели, поклоны и визитки, тест. Стиль ночного моря с маршрутом по островам.">
 <script>try{const t=localStorage.getItem('jp-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -150,15 +150,23 @@ h1 em{font-style:italic;font-weight:500;color:var(--accent)}
 .page-head h2{font-size:clamp(28px,5.4vw,42px);margin:0}
 .kb{display:grid;place-items:center;flex:none;width:64px;height:64px;border-radius:18px;background:var(--accent);color:#fff;font:600 30px/1 var(--jp);box-shadow:0 12px 24px -12px var(--accent),inset 0 0 0 2px #ffffff33}
 .lead{color:var(--mute);margin:-4px 0 18px}
-.grid2{display:grid;gap:12px}
+.grid2{display:grid;gap:12px;align-items:start}
 @media(min-width:640px){.grid2{grid-template-columns:1fr 1fr}}
-.item{padding:16px 18px;border-radius:16px;background:var(--soft);border:1px solid var(--line);transition:border-color .2s,transform .2s}
+.item{padding:16px 18px;border-radius:16px;background:var(--soft);border:1px solid var(--line);transition:border-color .2s,transform .2s,background .2s}
 .item:hover{border-color:color-mix(in srgb,var(--gold) 50%,transparent)}
 .item h3{font-size:20px;margin:0 0 6px}
 .item h3 span{font-family:var(--jp);color:var(--accent);font-weight:500;margin-left:6px}
 .item p{margin:0}
 .item .ex{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:14.5px;color:var(--mute)}
 .item .ex b{color:var(--gold);font-weight:700}
+.code-card{cursor:pointer;user-select:none}
+.code-card:hover{transform:translateY(-2px)}
+.code-card.open{border-color:color-mix(in srgb,var(--accent) 45%,transparent);background:color-mix(in srgb,var(--accent) 5%,var(--soft))}
+.code-more{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px;display:grid;gap:8px;animation:in .28s ease-out}
+.code-more p{margin:0}
+.code-more b{color:var(--accent);font-weight:700}
+.code-toggle{display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.code-card.open .code-toggle{color:var(--accent)}
 
 /* decoder */
 .phr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
@@ -221,8 +229,8 @@ h1 em{font-style:italic;font-weight:500;color:var(--accent)}
 
 /* pager */
 .pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
-.pager a{display:flex;flex-direction:column;gap:2px;padding:14px 18px;min-height:64px;border-radius:18px;border:1px solid var(--line);background:var(--paper);text-decoration:none;font-weight:600;box-shadow:var(--shadow);transition:transform .2s,border-color .2s}
-.pager a:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--ink) 30%,transparent)}
+.pager a,.pager button{display:flex;flex-direction:column;gap:2px;padding:14px 18px;min-height:64px;border-radius:18px;border:1px solid var(--line);background:var(--paper);text-decoration:none;text-align:left;font-weight:600;cursor:pointer;box-shadow:var(--shadow);transition:transform .2s,border-color .2s}
+.pager a:hover,.pager button:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--ink) 30%,transparent)}
 .pager small{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:700}
 .pager .next{align-items:flex-end;text-align:right;background:var(--accent);border-color:transparent;color:var(--on-accent)}
 .pager .next small{color:inherit;opacity:.8}
@@ -244,7 +252,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:8px 16px calc(
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="#home" aria-label="Япония: архипелаг смыслов — на главную"><span class="seal" aria-hidden="true">日本</span><span class="brand-t">Архипелаг смыслов</span></a>
+  <a class="brand" href="#home" aria-label="Япония — на главную"><span class="seal" aria-hidden="true">日本</span><span class="brand-t">Япония</span></a>
   <nav class="steps" id="steps" aria-label="Разделы маршрута"></nav>
   <button class="icon-btn" id="theme" type="button"></button>
   <i class="bar" id="bar" aria-hidden="true"></i>
@@ -252,8 +260,8 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:8px 16px calc(
 
 <main>
 <section class="hero home">
-  <p class="eyebrow">Мини-атлас межкультурной коммуникации</p>
-  <h1>Япония: <em>архипелаг смыслов</em></h1>
+  <p class="eyebrow">Мини-атлас по стране</p>
+  <h1>Япония</h1>
   <p class="lede">Исследуйте острова на карте, а затем пройдите маршрут из пяти остановок: от культурного кода до итогового теста.</p>
   <div class="cta"><a class="btn primary" href="#s1">Начать маршрут →</a><a class="btn" href="#route">Все разделы</a></div>
 </section>
@@ -279,7 +287,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:8px 16px calc(
 
 <section class="page" id="s1">
   <div class="page-head"><span class="kb" aria-hidden="true">和</span><div><p class="eyebrow">Остановка 1 из 5</p><h2>Культурный код</h2></div></div>
-  <div class="card"><p class="lead">Семь понятий, через которые японцы смотрят на работу, общение и гостей.</p><div class="grid2" id="codes"></div></div>
+  <div class="card"><p class="lead">Семь понятий, через которые японцы смотрят на работу, общение и гостей. Нажмите на карточку, чтобы раскрыть подробнее.</p><div class="grid2" id="codes"></div></div>
 </section>
 
 <section class="page" id="s2">
@@ -325,7 +333,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:8px 16px calc(
 
 <dialog class="modal" id="isl-modal" aria-labelledby="modal-title"></dialog>
 
-<footer>Япония: архипелаг смыслов · мини-атлас по межкультурной коммуникации</footer>
+<footer>Япония · мини-атлас по стране</footer>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -418,15 +426,51 @@ function renderVisited(){document.querySelectorAll('.stop').forEach((e,i)=>e.cla
   $('progress-t').textContent=visited.size?`Пройдено ${visited.size} из ${secs.length}`:'Начните с первой остановки'}
 
 /* ---------- codes ---------- */
-$('codes').innerHTML=[
-["Ва","和","Гармония в группе важнее личной победы в споре.","Коллега не критикует идею на собрании, а делится сомнениями потом наедине."],
-["Хоннэ / татэмаэ","本音・建前","Истинные чувства и «фасад» для общества.","«Заходите как-нибудь» часто вежливость, а не приглашение на субботу."],
-["Гири","義理","Долг взаимности и обязательства.","Получив подарок из поездки, сотрудник в ответ привозит свой."],
-["Омотэнаси","おもてなし","Гостеприимство, предугадывающее желания, без ожидания чаевых.","В дождь в магазине накрывают ваш бумажный пакет плёнкой."],
-["Кайдзен","改善","Постоянное улучшение маленькими шагами.","Рабочий предлагает переставить инструмент, чтобы сэкономить секунды."],
-["Ути / сото","内・外","«Свои» и «чужие», от этого зависит стиль речи.","Говоря с клиентом, о своём начальнике отзываются скромно и без «-сан»."],
-["Сэмпай / кохай","先輩・後輩","Старший и младший по опыту.","Первокурсник в клубе слушается второкурсника, а тот его опекает."]
-].map(c=>`<article class="item"><h3>${c[0]}<span lang="ja">${c[1]}</span></h3><p>${c[2]}</p><p class="ex"><b>Пример:</b> ${c[3]}</p></article>`).join('');
+const codeData=[
+["Ва","和","Гармония в группе важнее личной победы в споре.","Коллега не критикует идею на собрании, а делится сомнениями потом наедине.",
+  "Иероглиф 和 символизирует согласие и мир; этим же знаком исторически обозначают саму Японию. Принцип восходит к «Конституции семнадцати статей» принца Сётоку (604 г.): «Выше всего цените согласие».",
+  "В общении это значит избегать лобовой конфронтации при свидетелях. Если вы не согласны, лучше начать с признания сильных сторон идеи, а возражения обсудить мягко или один на один."],
+["Хоннэ / татэмаэ","本音・建前","Истинные чувства и «фасад» для общества.","«Заходите как-нибудь» часто вежливость, а не приглашение на субботу.",
+  "Хоннэ — «истинный звук» (личные мысли и желания), татэмаэ — «поставленный фасад» (то, что принято говорить ради порядка и спокойствия окружающих). В японской культуре это не лицемерие, а знак зрелости и такта.",
+  "Не воспринимайте вежливые комплименты и уклончивые формулы буквально. О реальном отношении чаще говорят паузы, интонация и конкретные действия, а не первые слова."],
+["Гири","義理","Долг взаимности и обязательства.","Получив подарок из поездки, сотрудник в ответ привозит свой.",
+  "Гири — социальный долг перед теми, кто проявил к вам доброту или оказал услугу. Нарушить баланс взаимности считается неловким, поэтому японцы стараются вовремя «вернуть» внимание (окаэси).",
+  "В работе и дружбе гири проявляется в сувенирах из поездок (омиягэ), открытках к Новому году и готовности выручить коллегу. Получив подарок, важно хотя бы символически отблагодарить в ответ."],
+["Омотэнаси","おもてなし","Гостеприимство, предугадывающее желания, без ожидания чаевых.","В дождь в магазине накрывают ваш бумажный пакет плёнкой.",
+  "Традиция уходит корнями в чайную церемонию (тяною), где хозяин заранее продумывает каждую мелочь ради покоя гостя — от температуры воды до цветка в нише — и делает это искренне, без расчёта на награду.",
+  "Именно поэтому чаевые в Японии не приняты и могут даже смутить персонал: идеальный сервис уже включён в уважительное отношение к гостю. Лучшая благодарность — вежливое «аригато годзаимасу» и аккуратность."],
+["Кайдзен","改善","Постоянное улучшение маленькими шагами.","Рабочий предлагает переставить инструмент, чтобы сэкономить секунды.",
+  "Слово состоит из знаков «изменение» (改) и «лучше» (善). Вместо редких революционных реформ ставка делается на ежедневные небольшие улучшения, в которых участвует каждый сотрудник — от стажёра до директора.",
+  "В деловой культуре ценится внимание к деталям, аккуратность и готовность спокойно исправлять недочёты. Даже маленькое, но системное улучшение воспринимается уважительнее громких обещаний."],
+["Ути / сото","内・外","«Свои» и «чужие», от этого зависит стиль речи.","Говоря с клиентом, о своём начальнике отзываются скромно и без «-сан».",
+  "Граница между «внутренним кругом» (ути — семья, команда, своя компания) и «внешним» (сото — клиенты, партнёры, незнакомцы) подвижна и меняется от ситуации к ситуации. Она напрямую задаёт уровень вежливости речи (кэйго).",
+  "С чужими принято принижать «своих» и возвышать собеседника: внутри офиса к директору обращаются по должности, но перед клиентом называют его просто по фамилии, как часть своей стороны."],
+["Сэмпай / кохай","先輩・後輩","Старший и младший по опыту.","Первокурсник в клубе слушается второкурсника, а тот его опекает.",
+  "Система наставничества закладывается ещё в школьных кружках и университетах и переносится в компании. Сэмпай — тот, кто пришёл раньше (даже на один год), а кохай — младший по стажу.",
+  "Отношения строятся на взаимной ответственности: младший проявляет почтение в речи и поступках, а старший обязан учить, поддерживать, брать на себя часть ошибок и часто платит за совместный ужин."]
+];
+
+$('codes').innerHTML=codeData.map(c=>`<article class="item code-card" role="button" tabindex="0" aria-expanded="false">
+  <h3>${c[0]}<span lang="ja">${c[1]}</span></h3>
+  <p>${c[2]}</p>
+  <p class="ex"><b>Пример:</b> ${c[3]}</p>
+  <div class="code-more" hidden>
+    <p><b>Суть:</b> ${c[4]}</p>
+    <p><b>На практике:</b> ${c[5]}</p>
+  </div>
+  <span class="code-toggle">Подробнее ↓</span>
+</article>`).join('');
+
+document.querySelectorAll('.code-card').forEach(card=>{
+  const toggle=()=>{
+    const open=card.classList.toggle('open');
+    card.setAttribute('aria-expanded',open);
+    card.querySelector('.code-more').hidden=!open;
+    card.querySelector('.code-toggle').textContent=open?'Свернуть ↑':'Подробнее ↓';
+  };
+  card.onclick=toggle;
+  card.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();toggle()}};
+});
 
 /* ---------- helpers ---------- */
 function btns(box,list,fn,cls){list.forEach((t,i)=>{const b=document.createElement('button');b.type='button';if(cls)b.className=cls;b.textContent=t;b.onclick=()=>{[...$(box).children].forEach(c=>c.setAttribute('aria-pressed',c==b));fn(i)};$(box).append(b)})}
@@ -438,12 +482,12 @@ const ph=[
 ["«Это довольно сложно»","それはちょっと難しいですね","それはちょっとむずかしいですね","sore wa chotto muzukashii desu ne","сорэ ва тётто мудзукасий дэсу нэ","Это немного трудно, не так ли.","Обычно вежливый отказ. Прямое «нет» может задеть лицо собеседника, поэтому его заменяют татэмаэ. Слово тётто («немного») смягчает ответ, а не уменьшает проблему.","Не настаивайте. Предложите другой срок, условия или вариант."],
 ["«Мы подумаем»","考えておきます","かんがえておきます","kangaete okimasu","кангаэтэ окимасу","Я это обдумаю.","Может означать мягкий отказ или необходимость согласовать вопрос внутри компании (нэмаваси, ринги). Смысл зависит от контекста и тона.","Спросите, какие сведения помогут решению и когда удобно вернуться к разговору."],
 ["Пауза ма","間","ま","ma","ма","Промежуток.","Значимая пауза: собеседник обдумывает сказанное и проявляет уважение. В высококонтекстной культуре молчание тоже сообщение.","Подождите. Не заполняйте тишину уговорами или скидками."]];
-let showR=false;
-btns('phr',ph.map(p=>p[0]),i=>{const p=ph[i];
+let showR=false,curPh=0;
+btns('phr',ph.map(p=>p[0]),i=>{curPh=i;const p=ph[i];
   $('dec').innerHTML=`<div class="phrase"><p lang="ja" class="jp-big">${p[1]}</p><div class="reading" id="read"${showR?'':' hidden'}><span><b>Хирагана</b><span lang="ja">${p[2]}</span></span><span><b>Хэпбёрн</b><span lang="ja-Latn">${p[3]}</span></span><span><b>Поливанов</b>${p[4]}</span></div><button class="btn sm" id="tr" type="button" aria-controls="read" aria-expanded="${showR}">${showR?'Скрыть произношение':'Показать произношение'}</button></div>
   <dl class="facts"><div><dt>Дословно</dt><dd>${p[5]}</dd></div><div><dt>На самом деле</dt><dd>${p[6]}</dd></div><div class="tip"><dt>Что делать</dt><dd>${p[7]}</dd></div></dl>`;
-  $('tr').onclick=e=>{showR=!showR;$('read').hidden=!showR;e.currentTarget.setAttribute('aria-expanded',showR);e.currentTarget.textContent=showR?'Скрыть произношение':'Показать произношение'}},'btn');
-$('phr').firstChild.click();
+  $('tr').onclick=e=>{showR=!showR;$('read').hidden=!showR;e.currentTarget.setAttribute('aria-expanded',showR);e.currentTarget.textContent=showR?'Скрыть произношение':'Показать произношение'};
+  updatePager(1)},'btn');
 
 /* ---------- theory ---------- */
 // [название, шкалы [имя, левый полюс, правый полюс, Япония %, Россия %], заметки, примечание]
@@ -452,10 +496,11 @@ const th=[
 ["Льюис",[["Стиль","реактивный","полиактивный",12,75],["Реакция","сначала слушает","сразу спорит",10,70]],["Россиянин перебивает и импровизирует, японец выслушивает и берёт паузу.","Решения готовят заранее через нэмаваси: неформальные согласования до встречи."],"Позиции ориентировочные."],
 ["Тромпенаарс",[["Правила и отношения","универсализм","партикуляризм",35,75],["Эмоции","сдержанность","открытость",12,60],["Статус","по достижениям","по происхождению и возрасту",65,65]],["Открытые эмоции россиянина могут выглядеть как потеря контроля.","Ринги: документ обходит всех причастных за подписями, поэтому «личная договорённость» не ускорит дело."],"Позиции ориентировочные."],
 ["Хофстеде",[["Дистанция власти","0","100",54,93],["Индивидуализм","0","100",46,39],["Маскулинность","0","100",95,36],["Избегание неопределённости","0","100",92,95],["Долгосрочная ориентация","0","100",88,81]],["Россия заметно выше по дистанции власти: от начальника ждут единоличного решения, в Японии согласуют (ринги).","Япония намного «маскулиннее»: ориентация на достижение и качество.","Обе культуры не любят неопределённость: важны чёткие планы."],"Классические значения индексов; в новых редакциях часть оценок отличается."]];
-btns('tabs',th.map(t=>t[0]),i=>{const t=th[i];
+let curTh=0;
+btns('tabs',th.map(t=>t[0]),i=>{curTh=i;const t=th[i];
   $('theory').innerHTML=`<div>${t[1].map(s=>`<div class="scale"><div class="scale-top"><span>${s[0]}</span>${t[0]=="Хофстеде"?`<small>Япония ${s[3]} · Россия ${s[4]}</small>`:""}</div><div class="track" role="img" aria-label="${s[0]}: Япония ${s[3]}, Россия ${s[4]}"><i style="left:${s[3]}%"></i><i class="ru" style="left:${s[4]}%"></i></div><div class="ends"><span>${s[1]}</span><span>${s[2]}</span></div></div>`).join('')}</div>
-  <div class="notes">${t[2].map(x=>`<div class="item">${x}</div>`).join('')}</div><p class="mute small">${t[3]}</p>`});
-$('tabs').firstChild.click();
+  <div class="notes">${t[2].map(x=>`<div class="item">${x}</div>`).join('')}</div><p class="mute small">${t[3]}</p>`;
+  updatePager(2)});
 
 /* ---------- bow ---------- */
 const bw=[["Эсяку","Приветствие коллеги в коридоре."],["Кэйрэй","Встреча клиента, деловое приветствие."],["Сайкэйрэй","Глубокая благодарность или серьёзное извинение."]],ang=[15,30,45];
@@ -486,24 +531,62 @@ function ask(){const x=q[n];
 ask();
 
 /* ---------- pager & routing ---------- */
-names.forEach((_,i)=>{const d=document.createElement('nav');d.className='pager';d.setAttribute('aria-label','Соседние разделы');
-  d.innerHTML=(i?`<a href="#s${i}"><small>← Назад</small>${names[i-1]}</a>`:'<a href="#home"><small>← Назад</small>Карта островов</a>')+
-    (i<4?`<a class="next" href="#s${i+2}"><small>Дальше →</small>${names[i+1]}</a>`:'<a class="next" href="#home"><small>Финиш</small>На карту →</a>');
-  const h=document.createElement('p');h.className='kbd-hint';h.innerHTML='Листайте разделы клавишами <kbd>←</kbd> <kbd>→</kbd>';
-  $('s'+(i+1)).append(d,h)});
+const pagers=[];
+names.forEach((_,i)=>{
+  const d=document.createElement('nav');d.className='pager';d.setAttribute('aria-label','Навигация');
+  const h=document.createElement('p');h.className='kbd-hint';
+  h.innerHTML=i==1?'Листайте фразы клавишами <kbd>←</kbd> <kbd>→</kbd>':i==2?'Листайте теории клавишами <kbd>←</kbd> <kbd>→</kbd>':'Листайте разделы клавишами <kbd>←</kbd> <kbd>→</kbd>';
+  $('s'+(i+1)).append(d,h);
+  pagers[i]=d;
+});
+
+function selectPh(i,scroll){$('phr').children[i]?.click();if(scroll&&$('s2').getBoundingClientRect().top<0)$('s2').scrollIntoView({behavior:'smooth'})}
+function selectTh(i,scroll){$('tabs').children[i]?.click();if(scroll&&$('s3').getBoundingClientRect().top<0)$('s3').scrollIntoView({behavior:'smooth'})}
+
+function updatePager(i){const d=pagers[i];if(!d)return;
+  if(i==1){
+    const prev=curPh>0?`<button type="button" data-p="${curPh-1}"><small>← Предыдущая фраза</small>${ph[curPh-1][0]}</button>`:`<a href="#s1"><small>← Назад</small>${names[0]}</a>`;
+    const next=curPh<ph.length-1?`<button type="button" class="next" data-p="${curPh+1}"><small>Следующая фраза →</small>${ph[curPh+1][0]}</button>`:`<a class="next" href="#s3"><small>Дальше →</small>${names[2]}</a>`;
+    d.innerHTML=prev+next;
+    d.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>selectPh(+b.dataset.p,true));
+  }else if(i==2){
+    const prev=curTh>0?`<button type="button" data-t="${curTh-1}"><small>← Предыдущая теория</small>${th[curTh-1][0]}</button>`:`<a href="#s2"><small>← Назад</small>${names[1]}</a>`;
+    const next=curTh<th.length-1?`<button type="button" class="next" data-t="${curTh+1}"><small>Следующая теория →</small>${th[curTh+1][0]}</button>`:`<a class="next" href="#s4"><small>Дальше →</small>${names[3]}</a>`;
+    d.innerHTML=prev+next;
+    d.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>selectTh(+b.dataset.t,true));
+  }else{
+    d.innerHTML=(i?`<a href="#s${i}"><small>← Назад</small>${names[i-1]}</a>`:'<a href="#home"><small>← Назад</small>Карта островов</a>')+
+      (i<4?`<a class="next" href="#s${i+2}"><small>Дальше →</small>${names[i+1]}</a>`:'<a class="next" href="#home"><small>Финиш</small>На карту →</a>');
+  }
+}
+
+names.forEach((_,i)=>updatePager(i));
+$('phr').firstChild.click();
+$('tabs').firstChild.click();
+
 const curIdx=()=>{const m=/^#s([1-5])$/.exec(location.hash);return m?m[1]-1:-1};
 function view(){if(modal.open)modal.close();const idx=curIdx(),s=idx>=0?$('s'+(idx+1)):null;
   document.body.classList.toggle('sub',!!s);
   document.querySelectorAll('.page').forEach(e=>e.classList.toggle('open',e===s));
   document.querySelectorAll('.step').forEach((e,i)=>i===idx?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current'));
   $('bar').style.width=s?((idx+1)/secs.length*100)+'%':'0';
-  if(s){visited.add(idx);store.set('jp-visited',JSON.stringify([...visited]));document.title=names[idx]+' · Япония: архипелаг смыслов'}else document.title='Япония: архипелаг смыслов';
+  if(s){visited.add(idx);store.set('jp-visited',JSON.stringify([...visited]));document.title=names[idx]+' · Япония'}else document.title='Япония';
   renderVisited();
   const t=!s&&location.hash.length>1?document.getElementById(location.hash.slice(1)):null;
   if(t&&t.id!=='home')requestAnimationFrame(()=>t.scrollIntoView({behavior:'smooth'}));else scrollTo({top:0,behavior:'instant'})}
 addEventListener('hashchange',view);
 addEventListener('keydown',e=>{if(modal.open||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
   const idx=curIdx();if(idx<0)return;
+  if(idx==1){
+    if(e.key=='ArrowRight'){e.preventDefault();if(curPh<ph.length-1)selectPh(curPh+1,true);else location.hash='s3'}
+    else if(e.key=='ArrowLeft'){e.preventDefault();if(curPh>0)selectPh(curPh-1,true);else location.hash='s1'}
+    return;
+  }
+  if(idx==2){
+    if(e.key=='ArrowRight'){e.preventDefault();if(curTh<th.length-1)selectTh(curTh+1,true);else location.hash='s4'}
+    else if(e.key=='ArrowLeft'){e.preventDefault();if(curTh>0)selectTh(curTh-1,true);else location.hash='s2'}
+    return;
+  }
   if(e.key=='ArrowRight'&&idx<4)location.hash='s'+(idx+2);else if(e.key=='ArrowLeft')location.hash=idx?'s'+idx:'home'});
 view();
 </script>
