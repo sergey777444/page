@@ -114,13 +114,13 @@ h1 em{font-style:italic;font-weight:500;color:var(--accent)}
 .facts .tip{background:color-mix(in srgb,var(--accent) 9%,transparent);border-color:color-mix(in srgb,var(--accent) 28%,transparent)}
 .facts .tip dt{color:var(--accent)}
 
-/* ---------- island modal ---------- */
+/* ---------- modal ---------- */
 .modal{width:min(640px,calc(100vw - 24px));max-height:min(86dvh,760px);margin:auto;padding:0;border:1px solid var(--line);border-radius:24px;background:var(--paper);color:var(--ink);box-shadow:var(--shadow-lg);overflow:hidden}
 .modal[open]{display:flex;flex-direction:column;animation:modalIn .28s cubic-bezier(.2,.7,.2,1)}
 .modal::backdrop{background:#070c188c;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .modal-head{display:flex;align-items:center;gap:14px;padding:20px 22px 16px;border-bottom:1px solid var(--line)}
-.modal-head .jp-mark{width:56px;height:56px;border-radius:16px;font-size:19px}
-.modal-head h3{font-size:clamp(24px,4vw,32px);margin:0}
+.modal-head .jp-mark{width:auto;min-width:56px;max-width:120px;height:auto;min-height:56px;padding:8px 12px;border-radius:16px;font-size:17px;line-height:1.25;text-align:center}
+.modal-head h3{font-size:clamp(22px,4vw,30px);margin:0}
 .modal-close{margin-left:auto}
 .modal-close:hover{transform:none;border-color:var(--accent);color:var(--accent)}
 .modal-body{padding:18px 22px 22px;overflow-y:auto;overscroll-behavior:contain}
@@ -150,7 +150,7 @@ h1 em{font-style:italic;font-weight:500;color:var(--accent)}
 .page-head h2{font-size:clamp(28px,5.4vw,42px);margin:0}
 .kb{display:grid;place-items:center;flex:none;width:64px;height:64px;border-radius:18px;background:var(--accent);color:#fff;font:600 30px/1 var(--jp);box-shadow:0 12px 24px -12px var(--accent),inset 0 0 0 2px #ffffff33}
 .lead{color:var(--mute);margin:-4px 0 18px}
-.grid2{display:grid;gap:12px;align-items:start}
+.grid2{display:grid;gap:12px}
 @media(min-width:640px){.grid2{grid-template-columns:1fr 1fr}}
 .item{padding:16px 18px;border-radius:16px;background:var(--soft);border:1px solid var(--line);transition:border-color .2s,transform .2s,background .2s}
 .item:hover{border-color:color-mix(in srgb,var(--gold) 50%,transparent)}
@@ -159,14 +159,11 @@ h1 em{font-style:italic;font-weight:500;color:var(--accent)}
 .item p{margin:0}
 .item .ex{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:14.5px;color:var(--mute)}
 .item .ex b{color:var(--gold);font-weight:700}
-.code-card{cursor:pointer;user-select:none}
-.code-card:hover{transform:translateY(-2px)}
-.code-card.open{border-color:color-mix(in srgb,var(--accent) 45%,transparent);background:color-mix(in srgb,var(--accent) 5%,var(--soft))}
-.code-more{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px;display:grid;gap:8px;animation:in .28s ease-out}
-.code-more p{margin:0}
-.code-more b{color:var(--accent);font-weight:700}
-.code-toggle{display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
-.code-card.open .code-toggle{color:var(--accent)}
+.code-card{display:flex;flex-direction:column;cursor:pointer;user-select:none}
+.code-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.code-card.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--soft))}
+.code-toggle{display:inline-flex;align-items:center;gap:4px;margin-top:auto;padding-top:12px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);transition:color .2s}
+.code-card:hover .code-toggle,.code-card.on .code-toggle{color:var(--accent)}
 
 /* decoder */
 .phr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
@@ -287,7 +284,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:8px 16px calc(
 
 <section class="page" id="s1">
   <div class="page-head"><span class="kb" aria-hidden="true">和</span><div><p class="eyebrow">Остановка 1 из 5</p><h2>Культурный код</h2></div></div>
-  <div class="card"><p class="lead">Семь понятий, через которые японцы смотрят на работу, общение и гостей. Нажмите на карточку, чтобы раскрыть подробнее.</p><div class="grid2" id="codes"></div></div>
+  <div class="card"><p class="lead">Семь понятий, через которые японцы смотрят на работу, общение и гостей. Нажмите на карточку, чтобы открыть подробное описание.</p><div class="grid2" id="codes"></div></div>
 </section>
 
 <section class="page" id="s2">
@@ -331,7 +328,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:8px 16px calc(
 </section>
 </main>
 
-<dialog class="modal" id="isl-modal" aria-labelledby="modal-title"></dialog>
+<dialog class="modal" id="modal" aria-labelledby="modal-title"></dialog>
 
 <footer>Япония · мини-атлас по стране</footer>
 
@@ -347,6 +344,11 @@ const isDark=()=>root.dataset.theme?root.dataset.theme=='dark':matchMedia('(pref
 function syncTheme(){const d=isDark();$('theme').innerHTML=d?SUN:MOON;$('theme').setAttribute('aria-label',d?'Включить светлую тему':'Включить тёмную тему');$('theme').title=$('theme').getAttribute('aria-label')}
 $('theme').onclick=()=>{root.dataset.theme=isDark()?'light':'dark';store.set('jp-theme',root.dataset.theme);syncTheme()};
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',syncTheme);syncTheme();
+
+/* ---------- shared modal ---------- */
+const modal=$('modal');
+const CLOSE_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+modal.onclick=e=>{if(e.target===modal)modal.close()};
 
 /* ---------- islands ---------- */
 const isl=[
@@ -381,12 +383,12 @@ const isl=[
   ["Коммуникация и характер","Известна понятием «окинавское время» (утина-тайму) — более расслабленным отношением к пунктуальности, чем на Хонсю, и девизом «итяриба тёдэ»: «встретившись однажды, становимся братьями».",1]
 ]]];
 
-const ps=document.querySelectorAll('[data-i]'),modal=$('isl-modal');
+const ps=document.querySelectorAll('[data-i]');
 
-function openModal(i){i=+i;let more=false;const d=isl[i];
+function openIslandModal(i){i=+i;let more=false;const d=isl[i];
   ps.forEach(p=>p.classList.toggle('on',p.dataset.i==i));
   modal.innerHTML=`<div class="modal-head"><span class="jp-mark" lang="ja">${d[1]}</span><div><p class="eyebrow">Остров ${i+1} из ${isl.length}</p><h3 id="modal-title">${d[0]}</h3></div>
-    <button class="icon-btn modal-close" id="m-close-x" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <button class="icon-btn modal-close" id="m-close-x" type="button" aria-label="Закрыть">${CLOSE_SVG}</button></div>
   <div class="modal-body">
     <dl class="facts"><div><dt>География</dt><dd>${d[2]}</dd></div><div><dt>Культура</dt><dd>${d[3]}</dd></div></dl>
     <div class="modal-details" id="m-details" hidden>
@@ -406,9 +408,7 @@ function openModal(i){i=+i;let more=false;const d=isl[i];
   if(!modal.open)modal.showModal();
   modal.querySelector('.modal-body').scrollTop=0}
 
-modal.onclick=e=>{if(e.target===modal)modal.close()};
-modal.onclose=()=>ps.forEach(p=>p.classList.remove('on'));
-ps.forEach(p=>{p.setAttribute('role','button');p.setAttribute('aria-label',isl[p.dataset.i][0]);p.onclick=()=>openModal(p.dataset.i);p.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();openModal(p.dataset.i)}}});
+ps.forEach(p=>{p.setAttribute('role','button');p.setAttribute('aria-label',isl[p.dataset.i][0]);p.onclick=()=>openIslandModal(p.dataset.i);p.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();openIslandModal(p.dataset.i)}}});
 
 /* ---------- route ---------- */
 const secs=[
@@ -450,27 +450,43 @@ const codeData=[
   "Отношения строятся на взаимной ответственности: младший проявляет почтение в речи и поступках, а старший обязан учить, поддерживать, брать на себя часть ошибок и часто платит за совместный ужин."]
 ];
 
-$('codes').innerHTML=codeData.map(c=>`<article class="item code-card" role="button" tabindex="0" aria-expanded="false">
+$('codes').innerHTML=codeData.map((c,i)=>`<article class="item code-card" data-c="${i}" role="button" tabindex="0">
   <h3>${c[0]}<span lang="ja">${c[1]}</span></h3>
   <p>${c[2]}</p>
   <p class="ex"><b>Пример:</b> ${c[3]}</p>
-  <div class="code-more" hidden>
-    <p><b>Суть:</b> ${c[4]}</p>
-    <p><b>На практике:</b> ${c[5]}</p>
-  </div>
-  <span class="code-toggle">Подробнее ↓</span>
+  <span class="code-toggle">Подробнее →</span>
 </article>`).join('');
 
-document.querySelectorAll('.code-card').forEach(card=>{
-  const toggle=()=>{
-    const open=card.classList.toggle('open');
-    card.setAttribute('aria-expanded',open);
-    card.querySelector('.code-more').hidden=!open;
-    card.querySelector('.code-toggle').textContent=open?'Свернуть ↑':'Подробнее ↓';
-  };
-  card.onclick=toggle;
-  card.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();toggle()}};
+const codeCards=document.querySelectorAll('.code-card');
+
+function openCodeModal(i){i=+i;const c=codeData[i];
+  codeCards.forEach(el=>el.classList.toggle('on',el.dataset.c==i));
+  modal.innerHTML=`<div class="modal-head"><span class="jp-mark" lang="ja">${c[1]}</span><div><p class="eyebrow">Культурный код · ${i+1} из ${codeData.length}</p><h3 id="modal-title">${c[0]}</h3></div>
+    <button class="icon-btn modal-close" id="m-close-x" type="button" aria-label="Закрыть">${CLOSE_SVG}</button></div>
+  <div class="modal-body">
+    <dl class="facts">
+      <div><dt>Кратко</dt><dd>${c[2]}</dd></div>
+      <div><dt>Суть</dt><dd>${c[4]}</dd></div>
+      <div><dt>Пример</dt><dd>${c[3]}</dd></div>
+      <div class="tip"><dt>На практике</dt><dd>${c[5]}</dd></div>
+    </dl>
+    <div class="modal-actions">
+      <button class="btn" id="m-close" type="button">Закрыть</button>
+    </div>
+  </div>`;
+  $('m-close-x').onclick=$('m-close').onclick=()=>modal.close();
+  if(!modal.open)modal.showModal();
+  modal.querySelector('.modal-body').scrollTop=0}
+
+codeCards.forEach(card=>{
+  card.onclick=()=>openCodeModal(card.dataset.c);
+  card.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();openCodeModal(card.dataset.c)}};
 });
+
+modal.onclose=()=>{
+  ps.forEach(p=>p.classList.remove('on'));
+  codeCards.forEach(c=>c.classList.remove('on'));
+};
 
 /* ---------- helpers ---------- */
 function btns(box,list,fn,cls){list.forEach((t,i)=>{const b=document.createElement('button');b.type='button';if(cls)b.className=cls;b.textContent=t;b.onclick=()=>{[...$(box).children].forEach(c=>c.setAttribute('aria-pressed',c==b));fn(i)};$(box).append(b)})}
