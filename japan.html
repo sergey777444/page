@@ -56,9 +56,9 @@ a{color:inherit}
 body.sub .steps{display:flex}
 .step{position:relative;display:flex;align-items:center;gap:8px;text-decoration:none;padding:3px 10px 3px 3px;border-radius:999px;color:var(--mute);font-size:13.5px;font-weight:600;transition:background .2s,color .2s}
 .step:hover{background:var(--soft2);color:var(--ink)}
-.step .kc{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font:600 15px/1 var(--jp);color:var(--ink);transition:.2s}
-.step.done .kc{border-color:var(--gold);color:var(--gold)}
-.step[aria-current="page"]{color:var(--ink)}
+.step .kc{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font:600 15px/1 var(--jp);color:var(--mute);transition:.2s}
+.step:hover .kc{color:var(--ink)}
+.step[aria-current="page"]{color:var(--ink);background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .step[aria-current="page"] .kc{background:var(--accent);border-color:var(--accent);color:#fff}
 .step .lbl{display:none}
 @media(min-width:1100px){.step[aria-current="page"] .lbl{display:inline}}
@@ -142,8 +142,6 @@ h1 em{font-style:italic;font-weight:500;color:var(--accent)}
 .stop svg text{fill:#fff;font:600 40px var(--jp)}
 .stop h3{font-size:20px;margin:2px 0 6px}
 .stop p{font-size:14.5px;color:var(--mute);margin:0}
-.stop .tag{position:absolute;top:16px;right:16px;font-size:12px;font-weight:700;color:var(--ok);opacity:0;transition:opacity .3s}
-.stop.done .tag{opacity:1}
 
 /* ---------- section pages ---------- */
 .page-head{display:flex;align-items:center;gap:16px;margin:0 0 20px}
@@ -278,7 +276,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:8px 16px calc(
 </div>
 
 <section class="route home" id="route" aria-labelledby="route-h">
-  <div class="route-head"><div><p class="eyebrow">Пять остановок</p><h2 id="route-h">Маршрут по островам</h2></div><p class="mute" id="progress-t" style="margin:0"></p></div>
+  <div class="route-head"><div><p class="eyebrow">Пять остановок</p><h2 id="route-h">Маршрут по островам</h2></div></div>
   <ol class="stops" id="stops"></ol>
 </section>
 
@@ -419,11 +417,8 @@ const secs=[
 ["Мини-тест","試","Пять ситуаций: проверьте, умеете ли вы «читать воздух»."]];
 const names=secs.map(s=>s[0]);
 const BLOB="M-52 -8C-45 -38-10 -28 14 -38S60 -16 48 8S30 40 2 32S-58 26-52 -8Z";
-$('stops').innerHTML=secs.map((s,i)=>`<li class="stop"><a href="#s${i+1}"><span class="tag">✓ пройдено</span><svg viewBox="-70 -70 140 140" aria-hidden="true"><path class="blob" transform="rotate(${i*47}) scale(1.1)" d="${BLOB}"/><text y="14" text-anchor="middle">${s[1]}</text></svg><p class="eyebrow">Остановка ${i+1}</p><h3>${s[0]}</h3><p>${s[2]}</p></a></li>`).join('');
+$('stops').innerHTML=secs.map((s,i)=>`<li class="stop"><a href="#s${i+1}"><svg viewBox="-70 -70 140 140" aria-hidden="true"><path class="blob" transform="rotate(${i*47}) scale(1.1)" d="${BLOB}"/><text y="14" text-anchor="middle">${s[1]}</text></svg><p class="eyebrow">Остановка ${i+1}</p><h3>${s[0]}</h3><p>${s[2]}</p></a></li>`).join('');
 $('steps').innerHTML=secs.map((s,i)=>`<a class="step" href="#s${i+1}" title="${s[0]}"><span class="kc" lang="ja">${s[1]}</span><span class="lbl">${s[0]}</span><span class="sr">${s[0]}</span></a>`).join('');
-let visited=new Set();try{visited=new Set(JSON.parse(store.get('jp-visited')||'[]'))}catch(e){}
-function renderVisited(){document.querySelectorAll('.stop').forEach((e,i)=>e.classList.toggle('done',visited.has(i)));document.querySelectorAll('.step').forEach((e,i)=>e.classList.toggle('done',visited.has(i)));
-  $('progress-t').textContent=visited.size?`Пройдено ${visited.size} из ${secs.length}`:'Начните с первой остановки'}
 
 /* ---------- codes ---------- */
 const codeData=[
@@ -586,8 +581,7 @@ function view(){if(modal.open)modal.close();const idx=curIdx(),s=idx>=0?$('s'+(i
   document.querySelectorAll('.page').forEach(e=>e.classList.toggle('open',e===s));
   document.querySelectorAll('.step').forEach((e,i)=>i===idx?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current'));
   $('bar').style.width=s?((idx+1)/secs.length*100)+'%':'0';
-  if(s){visited.add(idx);store.set('jp-visited',JSON.stringify([...visited]));document.title=names[idx]+' · Япония'}else document.title='Япония';
-  renderVisited();
+  document.title=s?names[idx]+' · Япония':'Япония';
   const t=!s&&location.hash.length>1?document.getElementById(location.hash.slice(1)):null;
   if(t&&t.id!=='home')requestAnimationFrame(()=>t.scrollIntoView({behavior:'smooth'}));else scrollTo({top:0,behavior:'instant'})}
 addEventListener('hashchange',view);
