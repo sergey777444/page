@@ -127,7 +127,7 @@ h1 em{font-style:italic;font-weight:500;color:var(--accent)}
 .info-nav .btn{flex:1}
 
 /* ---------- island modal ---------- */
-.modal{width:min(640px,calc(100vw - 24px));max-height:min(86dvh,760px);padding:0;border:1px solid var(--line);border-radius:24px;background:var(--paper);color:var(--ink);box-shadow:var(--shadow-lg);overflow:hidden}
+.modal{width:min(640px,calc(100vw - 24px));max-height:min(86dvh,760px);margin:auto;padding:0;border:1px solid var(--line);border-radius:24px;background:var(--paper);color:var(--ink);box-shadow:var(--shadow-lg);overflow:hidden}
 .modal[open]{display:flex;flex-direction:column;animation:modalIn .28s cubic-bezier(.2,.7,.2,1)}
 .modal::backdrop{background:#070c188c;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .modal-head{display:flex;align-items:center;gap:14px;padding:20px 22px 16px;border-bottom:1px solid var(--line)}
@@ -136,7 +136,10 @@ h1 em{font-style:italic;font-weight:500;color:var(--accent)}
 .modal-close{margin-left:auto}
 .modal-close:hover{transform:none;border-color:var(--accent);color:var(--accent)}
 .modal-body{padding:18px 22px;overflow-y:auto;overscroll-behavior:contain}
-.modal-foot{display:flex;justify-content:space-between;gap:8px;padding:14px 22px;border-top:1px solid var(--line);background:var(--soft)}
+.modal-details{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);animation:in .3s ease-out}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.modal-actions .btn{flex:1;min-width:140px}
+.modal-foot{display:flex;justify-content:space-between;gap:8px;padding:12px 22px;border-top:1px solid var(--line);background:var(--soft)}
 .modal-foot .btn{flex:1}
 @keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.97)}}
 
@@ -281,7 +284,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:8px 16px calc(
       <text x="300" y="138">Хоккайдо</text><text x="300" y="262">Хонсю</text><text x="160" y="388">Сикоку</text><text x="28" y="328">Кюсю</text><text x="24" y="430">Окинава</text>
     </svg>
     <div class="chips" id="chips" role="group" aria-label="Выбор острова"></div>
-    <p class="note">В стране свыше 14 000 островов, а около трёх четвертей территории занимают горы.</p>
+    <p class="note">Нажмите на остров на карте, чтобы открыть окно с описанием.</p>
   </section>
   <section class="card info-card" aria-label="Об острове"><div id="info" aria-live="polite"></div></section>
 </div>
@@ -388,7 +391,7 @@ const isl=[
 ]]];
 
 const ps=document.querySelectorAll('[data-i]'),modal=$('isl-modal');
-let curIsl=1;
+let curIsl=1,modalMore=false;
 
 function pick(i){i=+i;curIsl=i;const d=isl[i],L=isl.length,pv=isl[(i+L-1)%L],nx=isl[(i+1)%L];
   ps.forEach(p=>p.classList.toggle('on',p.dataset.i==i));
@@ -397,22 +400,36 @@ function pick(i){i=+i;curIsl=i;const d=isl[i],L=isl.length,pv=isl[(i+L-1)%L],nx=
   <dl class="facts"><div><dt>География</dt><dd>${d[2]}</dd></div><div><dt>Культура</dt><dd>${d[3]}</dd></div></dl>
   <div class="info-more"><button class="btn primary full" id="more-isl" type="button">Подробнее об острове →</button></div>
   <div class="info-nav"><button class="btn sm" data-go="${(i+L-1)%L}">← ${pv[0]}</button><button class="btn sm" data-go="${(i+1)%L}">${nx[0]} →</button></div>`;
-  $('more-isl').onclick=()=>openModal(i);
+  $('more-isl').onclick=()=>openModal(i,true);
   $('info').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>pick(b.dataset.go))}
 
-function openModal(i){i=+i;pick(i);const d=isl[i],L=isl.length,pv=isl[(i+L-1)%L],nx=isl[(i+1)%L];
-  modal.innerHTML=`<div class="modal-head"><span class="jp-mark" lang="ja">${d[1]}</span><div><p class="eyebrow">Остров ${i+1} из ${L} · подробнее</p><h3 id="modal-title">${d[0]}</h3></div>
-    <button class="icon-btn modal-close" id="m-close" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="modal-body"><dl class="facts">${d[4].map(x=>`<div${x[2]?' class="tip"':''}><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl></div>
+function openModal(i,expanded=false){i=+i;modalMore=expanded;pick(i);const d=isl[i],L=isl.length,pv=isl[(i+L-1)%L],nx=isl[(i+1)%L];
+  modal.innerHTML=`<div class="modal-head"><span class="jp-mark" lang="ja">${d[1]}</span><div><p class="eyebrow">Остров ${i+1} из ${L}</p><h3 id="modal-title">${d[0]}</h3></div>
+    <button class="icon-btn modal-close" id="m-close-x" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="modal-body">
+    <dl class="facts"><div><dt>География</dt><dd>${d[2]}</dd></div><div><dt>Культура</dt><dd>${d[3]}</dd></div></dl>
+    <div class="modal-details" id="m-details"${expanded?'':' hidden'}>
+      <dl class="facts">${d[4].map(x=>`<div${x[2]?' class="tip"':''}><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>
+    </div>
+    <div class="modal-actions">
+      <button class="btn${expanded?'':' primary'}" id="m-toggle" type="button" aria-controls="m-details" aria-expanded="${expanded}">${expanded?'Свернуть ↑':'Подробнее ↓'}</button>
+      <button class="btn" id="m-close" type="button">Закрыть</button>
+    </div>
+  </div>
   <div class="modal-foot"><button class="btn sm" data-mgo="${(i+L-1)%L}">← ${pv[0]}</button><button class="btn sm" data-mgo="${(i+1)%L}">${nx[0]} →</button></div>`;
-  $('m-close').onclick=()=>modal.close();
-  modal.querySelectorAll('[data-mgo]').forEach(b=>b.onclick=()=>openModal(b.dataset.mgo));
+  $('m-close-x').onclick=$('m-close').onclick=()=>modal.close();
+  $('m-toggle').onclick=e=>{modalMore=!modalMore;$('m-details').hidden=!modalMore;
+    e.currentTarget.classList.toggle('primary',!modalMore);
+    e.currentTarget.setAttribute('aria-expanded',modalMore);
+    e.currentTarget.textContent=modalMore?'Свернуть ↑':'Подробнее ↓';
+    if(modalMore)$('m-details').scrollIntoView({behavior:'smooth',block:'nearest'})};
+  modal.querySelectorAll('[data-mgo]').forEach(b=>b.onclick=()=>openModal(b.dataset.mgo,modalMore));
   if(!modal.open)modal.showModal();
   modal.querySelector('.modal-body').scrollTop=0}
 
 modal.onclick=e=>{if(e.target===modal)modal.close()};
-ps.forEach(p=>{p.setAttribute('role','button');p.setAttribute('aria-label',isl[p.dataset.i][0]);p.onclick=()=>pick(p.dataset.i);p.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();pick(p.dataset.i)}}});
-isl.forEach((d,i)=>{const b=document.createElement('button');b.className='btn sm';b.textContent=d[0];b.onclick=()=>pick(i);$('chips').append(b)});
+ps.forEach(p=>{p.setAttribute('role','button');p.setAttribute('aria-label',isl[p.dataset.i][0]);p.onclick=()=>openModal(p.dataset.i,false);p.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();openModal(p.dataset.i,false)}}});
+isl.forEach((d,i)=>{const b=document.createElement('button');b.className='btn sm';b.textContent=d[0];b.onclick=()=>openModal(i,false);$('chips').append(b)});
 pick(1);
 
 /* ---------- route ---------- */
@@ -516,7 +533,7 @@ function view(){if(modal.open)modal.close();const idx=curIdx(),s=idx>=0?$('s'+(i
   if(t&&t.id!=='home')requestAnimationFrame(()=>t.scrollIntoView({behavior:'smooth'}));else scrollTo({top:0,behavior:'instant'})}
 addEventListener('hashchange',view);
 addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
-  if(modal.open){if(e.key=='ArrowRight')openModal((curIsl+1)%isl.length);else if(e.key=='ArrowLeft')openModal((curIsl+isl.length-1)%isl.length);return}
+  if(modal.open){if(e.key=='ArrowRight')openModal((curIsl+1)%isl.length,modalMore);else if(e.key=='ArrowLeft')openModal((curIsl+isl.length-1)%isl.length,modalMore);return}
   const idx=curIdx();if(idx<0)return;
   if(e.key=='ArrowRight'&&idx<4)location.hash='s'+(idx+2);else if(e.key=='ArrowLeft')location.hash=idx?'s'+idx:'home'});
 view();
