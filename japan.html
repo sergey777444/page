@@ -29,6 +29,7 @@
   --line:#ece6d81f;--glow:#ec6a5524;--shadow:0 1px 2px #0006,0 14px 34px -14px #000a;--shadow-lg:0 2px 4px #0006,0 24px 48px -18px #000c;color-scheme:dark}
 
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:90px}
 body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
   background:var(--bg) radial-gradient(1100px 560px at 90% -8%,var(--glow),transparent 62%) fixed;transition:background-color .3s,color .3s}
@@ -444,17 +445,17 @@ $('codes').innerHTML=[
 function btns(box,list,fn,cls){list.forEach((t,i)=>{const b=document.createElement('button');b.type='button';if(cls)b.className=cls;b.textContent=t;b.onclick=()=>{[...$(box).children].forEach(c=>c.setAttribute('aria-pressed',c==b));fn(i)};$(box).append(b)})}
 
 /* ---------- decoder ---------- */
-// [кнопка, японская запись, по Хэпбёрну, по Поливанову, дословно, что это значит, что делать]
+// [кнопка, японская запись, хирагана, по Хэпбёрну, по Поливанову, дословно, что это значит, что делать]
 const ph=[
-["«Хай»","はい","hai","хай","Да.","Часто это лишь айдзути, отклик «я вас слушаю». Собеседник показывает внимание и поддерживает ва, но ещё не соглашается.","Уточните итог открытым вопросом: кто, что и к какому сроку делает."],
-["«Это довольно сложно»","それはちょっと難しいですね","sore wa chotto muzukashii desu ne","сорэ ва тётто мудзукасий дэсу нэ","Это немного трудно, не так ли.","Обычно вежливый отказ. Прямое «нет» может задеть лицо собеседника, поэтому его заменяют татэмаэ. Слово тётто («немного») смягчает ответ, а не уменьшает проблему.","Не настаивайте. Предложите другой срок, условия или вариант."],
-["«Мы подумаем»","考えておきます","kangaete okimasu","кангаэтэ окимасу","Я это обдумаю.","Может означать мягкий отказ или необходимость согласовать вопрос внутри компании (нэмаваси, ринги). Смысл зависит от контекста и тона.","Спросите, какие сведения помогут решению и когда удобно вернуться к разговору."],
-["Пауза ма","間","ma","ма","Промежуток.","Значимая пауза: собеседник обдумывает сказанное и проявляет уважение. В высококонтекстной культуре молчание тоже сообщение.","Подождите. Не заполняйте тишину уговорами или скидками."]];
-let showR=store.get('jp-reading')!=='0';
+["«Хай»","はい","はい","hai","хай","Да.","Часто это лишь айдзути, отклик «я вас слушаю». Собеседник показывает внимание и поддерживает ва, но ещё не соглашается.","Уточните итог открытым вопросом: кто, что и к какому сроку делает."],
+["«Это довольно сложно»","それはちょっと難しいですね","それはちょっとむずかしいですね","sore wa chotto muzukashii desu ne","сорэ ва тётто мудзукасий дэсу нэ","Это немного трудно, не так ли.","Обычно вежливый отказ. Прямое «нет» может задеть лицо собеседника, поэтому его заменяют татэмаэ. Слово тётто («немного») смягчает ответ, а не уменьшает проблему.","Не настаивайте. Предложите другой срок, условия или вариант."],
+["«Мы подумаем»","考えておきます","かんがえておきます","kangaete okimasu","кангаэтэ окимасу","Я это обдумаю.","Может означать мягкий отказ или необходимость согласовать вопрос внутри компании (нэмаваси, ринги). Смысл зависит от контекста и тона.","Спросите, какие сведения помогут решению и когда удобно вернуться к разговору."],
+["Пауза ма","間","ま","ma","ма","Промежуток.","Значимая пауза: собеседник обдумывает сказанное и проявляет уважение. В высококонтекстной культуре молчание тоже сообщение.","Подождите. Не заполняйте тишину уговорами или скидками."]];
+let showR=false;
 btns('phr',ph.map(p=>p[0]),i=>{const p=ph[i];
-  $('dec').innerHTML=`<div class="phrase"><p lang="ja" class="jp-big">${p[1]}</p><div class="reading" id="read"${showR?'':' hidden'}><span><b>Хэпбёрн</b><span lang="ja-Latn">${p[2]}</span></span><span><b>Поливанов</b>${p[3]}</span></div><button class="btn sm" id="tr" aria-controls="read">${showR?'Скрыть чтение':'Показать чтение'}</button></div>
-  <dl class="facts"><div><dt>Дословно</dt><dd>${p[4]}</dd></div><div><dt>На самом деле</dt><dd>${p[5]}</dd></div><div class="tip"><dt>Что делать</dt><dd>${p[6]}</dd></div></dl>`;
-  $('tr').onclick=e=>{showR=!showR;store.set('jp-reading',showR?'1':'0');$('read').hidden=!showR;e.target.textContent=showR?'Скрыть чтение':'Показать чтение'}},'btn');
+  $('dec').innerHTML=`<div class="phrase"><p lang="ja" class="jp-big">${p[1]}</p><div class="reading" id="read"${showR?'':' hidden'}><span><b>Хирагана</b><span lang="ja">${p[2]}</span></span><span><b>Хэпбёрн</b><span lang="ja-Latn">${p[3]}</span></span><span><b>Поливанов</b>${p[4]}</span></div><button class="btn sm" id="tr" type="button" aria-controls="read" aria-expanded="${showR}">${showR?'Скрыть произношение':'Показать произношение'}</button></div>
+  <dl class="facts"><div><dt>Дословно</dt><dd>${p[5]}</dd></div><div><dt>На самом деле</dt><dd>${p[6]}</dd></div><div class="tip"><dt>Что делать</dt><dd>${p[7]}</dd></div></dl>`;
+  $('tr').onclick=e=>{showR=!showR;$('read').hidden=!showR;e.currentTarget.setAttribute('aria-expanded',showR);e.currentTarget.textContent=showR?'Скрыть произношение':'Показать произношение'}},'btn');
 $('phr').firstChild.click();
 
 /* ---------- theory ---------- */
