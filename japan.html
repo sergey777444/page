@@ -83,11 +83,7 @@ button{font:inherit;color:inherit}
 .btn.primary{background:var(--accent);border-color:transparent;color:var(--on-accent);box-shadow:0 10px 22px -10px var(--accent)}
 .btn.primary:hover{box-shadow:0 14px 26px -10px var(--accent)}
 .btn.sm{min-height:36px;padding:6px 14px;font-size:13.5px}
-.btn.full{width:100%}
 .btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px;margin:14px -2px 0;justify-content:safe center}
-.chips::-webkit-scrollbar{display:none}
-.chips .btn{flex:none}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border-radius:16px;background:var(--soft2);margin:0 0 18px}
 .seg button{min-height:42px;border:0;border-radius:12px;background:none;font-weight:600;font-size:14.5px;color:var(--mute);cursor:pointer;transition:background .2s,color .2s,box-shadow .2s;padding:6px 8px}
 .seg button:hover{color:var(--ink)}
@@ -102,8 +98,7 @@ h1 em{font-style:italic;font-weight:500;color:var(--accent)}
 .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 
 /* ---------- map ---------- */
-.explore{display:grid;gap:20px}
-@media(min-width:900px){.explore{grid-template-columns:1.1fr .9fr;align-items:start}.info-card{position:sticky;top:84px}}
+.explore{max-width:560px;margin:0 auto}
 .map{overflow:hidden;background:radial-gradient(circle at 25% 20%,var(--glow),transparent 50%),var(--paper)}
 .map svg{display:block;width:100%;max-width:440px;height:auto;margin:auto}
 .isl{fill:var(--teal);stroke:var(--gold);stroke-width:1.5;stroke-linejoin:round;cursor:pointer;filter:drop-shadow(0 8px 6px #0005);transition:fill .3s,transform .3s;outline:none}
@@ -111,10 +106,6 @@ h1 em{font-style:italic;font-weight:500;color:var(--accent)}
 .isl:focus-visible{stroke:var(--ink);stroke-width:3}
 .map text{fill:var(--ink);font:600 14px Manrope,sans-serif;pointer-events:none}
 .deco{pointer-events:none}
-.map .note{margin:16px 0 0;text-align:center;font-size:14px;color:var(--mute)}
-.info-card{overflow:hidden;min-height:100%}
-.info-head{display:flex;align-items:center;gap:16px;margin-bottom:16px}
-.info-head h3{font-size:clamp(28px,4vw,36px);margin:0}
 .jp-mark{display:grid;place-items:center;flex:none;width:72px;height:72px;border-radius:20px;background:var(--soft2);font:600 22px/1 var(--jp);color:var(--accent);letter-spacing:.02em}
 .facts{margin:0;display:grid;gap:12px}
 .facts>div{padding:14px 16px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
@@ -122,9 +113,6 @@ h1 em{font-style:italic;font-weight:500;color:var(--accent)}
 .facts dd{margin:0}
 .facts .tip{background:color-mix(in srgb,var(--accent) 9%,transparent);border-color:color-mix(in srgb,var(--accent) 28%,transparent)}
 .facts .tip dt{color:var(--accent)}
-.info-more{margin-top:16px}
-.info-nav{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
-.info-nav .btn{flex:1}
 
 /* ---------- island modal ---------- */
 .modal{width:min(640px,calc(100vw - 24px));max-height:min(86dvh,760px);margin:auto;padding:0;border:1px solid var(--line);border-radius:24px;background:var(--paper);color:var(--ink);box-shadow:var(--shadow-lg);overflow:hidden}
@@ -135,12 +123,10 @@ h1 em{font-style:italic;font-weight:500;color:var(--accent)}
 .modal-head h3{font-size:clamp(24px,4vw,32px);margin:0}
 .modal-close{margin-left:auto}
 .modal-close:hover{transform:none;border-color:var(--accent);color:var(--accent)}
-.modal-body{padding:18px 22px;overflow-y:auto;overscroll-behavior:contain}
+.modal-body{padding:18px 22px 22px;overflow-y:auto;overscroll-behavior:contain}
 .modal-details{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);animation:in .3s ease-out}
 .modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .modal-actions .btn{flex:1;min-width:140px}
-.modal-foot{display:flex;justify-content:space-between;gap:8px;padding:12px 22px;border-top:1px solid var(--line);background:var(--soft)}
-.modal-foot .btn{flex:1}
 @keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.97)}}
 
 /* ---------- route ---------- */
@@ -250,9 +236,9 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:8px 16px calc(
 @keyframes in{from{opacity:0;transform:translateY(14px)}}
 .home,body.sub .page.open{animation:in .6s cubic-bezier(.2,.7,.2,1) backwards}
 .explore.home{animation-delay:.08s}.route.home{animation-delay:.16s}
-#info>*,#dec>*,#theory>*,#quiz>*{animation:in .4s ease-out backwards}
-#info>*:nth-child(2),#dec>*:nth-child(2),#theory>*:nth-child(2){animation-delay:.05s}
-#info>*:nth-child(3),#dec>*:nth-child(3),#theory>*:nth-child(3){animation-delay:.1s}
+#dec>*,#theory>*,#quiz>*{animation:in .4s ease-out backwards}
+#dec>*:nth-child(2),#theory>*:nth-child(2){animation-delay:.05s}
+#dec>*:nth-child(3),#theory>*:nth-child(3){animation-delay:.1s}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -283,10 +269,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:8px 16px calc(
       <g class="isl" data-i="4" tabindex="0"><rect x="14" y="440" width="92" height="70" rx="10" fill="transparent" stroke-dasharray="4"/><path d="M40 495L52 478L70 458L76 464L62 480L50 500Z"/></g>
       <text x="300" y="138">Хоккайдо</text><text x="300" y="262">Хонсю</text><text x="160" y="388">Сикоку</text><text x="28" y="328">Кюсю</text><text x="24" y="430">Окинава</text>
     </svg>
-    <div class="chips" id="chips" role="group" aria-label="Выбор острова"></div>
-    <p class="note">Нажмите на остров на карте, чтобы открыть окно с описанием.</p>
   </section>
-  <section class="card info-card" aria-label="Об острове"><div id="info" aria-live="polite"></div></section>
 </div>
 
 <section class="route home" id="route" aria-labelledby="route-h">
@@ -391,46 +374,33 @@ const isl=[
 ]]];
 
 const ps=document.querySelectorAll('[data-i]'),modal=$('isl-modal');
-let curIsl=1,modalMore=false;
 
-function pick(i){i=+i;curIsl=i;const d=isl[i],L=isl.length,pv=isl[(i+L-1)%L],nx=isl[(i+1)%L];
+function openModal(i){i=+i;let more=false;const d=isl[i];
   ps.forEach(p=>p.classList.toggle('on',p.dataset.i==i));
-  document.querySelectorAll('#chips button').forEach((b,k)=>b.setAttribute('aria-pressed',k==i));
-  $('info').innerHTML=`<div class="info-head"><span class="jp-mark" lang="ja">${d[1]}</span><div><p class="eyebrow">Остров ${i+1} из ${L}</p><h3>${d[0]}</h3></div></div>
-  <dl class="facts"><div><dt>География</dt><dd>${d[2]}</dd></div><div><dt>Культура</dt><dd>${d[3]}</dd></div></dl>
-  <div class="info-more"><button class="btn primary full" id="more-isl" type="button">Подробнее об острове →</button></div>
-  <div class="info-nav"><button class="btn sm" data-go="${(i+L-1)%L}">← ${pv[0]}</button><button class="btn sm" data-go="${(i+1)%L}">${nx[0]} →</button></div>`;
-  $('more-isl').onclick=()=>openModal(i,true);
-  $('info').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>pick(b.dataset.go))}
-
-function openModal(i,expanded=false){i=+i;modalMore=expanded;pick(i);const d=isl[i],L=isl.length,pv=isl[(i+L-1)%L],nx=isl[(i+1)%L];
-  modal.innerHTML=`<div class="modal-head"><span class="jp-mark" lang="ja">${d[1]}</span><div><p class="eyebrow">Остров ${i+1} из ${L}</p><h3 id="modal-title">${d[0]}</h3></div>
+  modal.innerHTML=`<div class="modal-head"><span class="jp-mark" lang="ja">${d[1]}</span><div><p class="eyebrow">Остров ${i+1} из ${isl.length}</p><h3 id="modal-title">${d[0]}</h3></div>
     <button class="icon-btn modal-close" id="m-close-x" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="modal-body">
     <dl class="facts"><div><dt>География</dt><dd>${d[2]}</dd></div><div><dt>Культура</dt><dd>${d[3]}</dd></div></dl>
-    <div class="modal-details" id="m-details"${expanded?'':' hidden'}>
+    <div class="modal-details" id="m-details" hidden>
       <dl class="facts">${d[4].map(x=>`<div${x[2]?' class="tip"':''}><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>
     </div>
     <div class="modal-actions">
-      <button class="btn${expanded?'':' primary'}" id="m-toggle" type="button" aria-controls="m-details" aria-expanded="${expanded}">${expanded?'Свернуть ↑':'Подробнее ↓'}</button>
+      <button class="btn primary" id="m-toggle" type="button" aria-controls="m-details" aria-expanded="false">Подробнее ↓</button>
       <button class="btn" id="m-close" type="button">Закрыть</button>
     </div>
-  </div>
-  <div class="modal-foot"><button class="btn sm" data-mgo="${(i+L-1)%L}">← ${pv[0]}</button><button class="btn sm" data-mgo="${(i+1)%L}">${nx[0]} →</button></div>`;
+  </div>`;
   $('m-close-x').onclick=$('m-close').onclick=()=>modal.close();
-  $('m-toggle').onclick=e=>{modalMore=!modalMore;$('m-details').hidden=!modalMore;
-    e.currentTarget.classList.toggle('primary',!modalMore);
-    e.currentTarget.setAttribute('aria-expanded',modalMore);
-    e.currentTarget.textContent=modalMore?'Свернуть ↑':'Подробнее ↓';
-    if(modalMore)$('m-details').scrollIntoView({behavior:'smooth',block:'nearest'})};
-  modal.querySelectorAll('[data-mgo]').forEach(b=>b.onclick=()=>openModal(b.dataset.mgo,modalMore));
+  $('m-toggle').onclick=e=>{more=!more;$('m-details').hidden=!more;
+    e.currentTarget.classList.toggle('primary',!more);
+    e.currentTarget.setAttribute('aria-expanded',more);
+    e.currentTarget.textContent=more?'Свернуть ↑':'Подробнее ↓';
+    if(more)$('m-details').scrollIntoView({behavior:'smooth',block:'nearest'})};
   if(!modal.open)modal.showModal();
   modal.querySelector('.modal-body').scrollTop=0}
 
 modal.onclick=e=>{if(e.target===modal)modal.close()};
-ps.forEach(p=>{p.setAttribute('role','button');p.setAttribute('aria-label',isl[p.dataset.i][0]);p.onclick=()=>openModal(p.dataset.i,false);p.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();openModal(p.dataset.i,false)}}});
-isl.forEach((d,i)=>{const b=document.createElement('button');b.className='btn sm';b.textContent=d[0];b.onclick=()=>openModal(i,false);$('chips').append(b)});
-pick(1);
+modal.onclose=()=>ps.forEach(p=>p.classList.remove('on'));
+ps.forEach(p=>{p.setAttribute('role','button');p.setAttribute('aria-label',isl[p.dataset.i][0]);p.onclick=()=>openModal(p.dataset.i);p.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();openModal(p.dataset.i)}}});
 
 /* ---------- route ---------- */
 const secs=[
@@ -532,8 +502,7 @@ function view(){if(modal.open)modal.close();const idx=curIdx(),s=idx>=0?$('s'+(i
   const t=!s&&location.hash.length>1?document.getElementById(location.hash.slice(1)):null;
   if(t&&t.id!=='home')requestAnimationFrame(()=>t.scrollIntoView({behavior:'smooth'}));else scrollTo({top:0,behavior:'instant'})}
 addEventListener('hashchange',view);
-addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
-  if(modal.open){if(e.key=='ArrowRight')openModal((curIsl+1)%isl.length,modalMore);else if(e.key=='ArrowLeft')openModal((curIsl+isl.length-1)%isl.length,modalMore);return}
+addEventListener('keydown',e=>{if(modal.open||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
   const idx=curIdx();if(idx<0)return;
   if(e.key=='ArrowRight'&&idx<4)location.hash='s'+(idx+2);else if(e.key=='ArrowLeft')location.hash=idx?'s'+idx:'home'});
 view();
